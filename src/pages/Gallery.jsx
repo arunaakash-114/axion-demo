@@ -1,3 +1,4 @@
+import {useReducedMotion} from '../useMotion'
 import { siteHref } from '../sitePaths'
 import './gallery.css'
 import { Link } from '../navigation'
@@ -50,7 +51,7 @@ const clips = [
 ]
 
 function VideoGallery(){
-  const autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const autoplay = !useReducedMotion()
   return <section className="videoGallery" aria-labelledby="video-heading">
     <small>Video gallery</small>
     <h2 id="video-heading">Technology in motion</h2>
@@ -58,7 +59,7 @@ function VideoGallery(){
       {clips.map(([id,title,description])=>{
         const url='https://videos.pexels.com/video-files/'+id+'/'+id+'-hd_1280_720_25fps.mp4'
         return <figure key={id} className="col-md-6 mb-0">
-          <video controls autoPlay={autoplay} loop muted playsInline preload="metadata" aria-label={title}>
+          <video key={String(autoplay)} controls autoPlay={autoplay} loop muted playsInline preload="metadata" aria-label={title}>
             <source src={url} type="video/mp4"/>
             <source src={siteHref('/videos/'+id+'.mp4')} type="video/mp4"/>
             <a href={url}>Watch {title}</a>
@@ -77,6 +78,7 @@ export default function Gallery(){
   const dialog=useRef(null)
   const [selected,setSelected]=useState(items[0])
   function move(step){
+    dialog.current.dataset.direction=step===1?"next":"prev"
     setSelected(item=>items[(items.indexOf(item)+step+items.length)%items.length])
     dialog.current.scrollTop=0
   }
@@ -86,7 +88,7 @@ export default function Gallery(){
     <p>Select a photo to enlarge it and explore a related solution. These stock photos illustrate common industrial settings.</p>
     <div className="row g-4">{items.map(item=>
       <div className="col-sm-6 col-lg-4" key={item[0]}>
-        <button className="gallery" onClick={()=>{setSelected(item);dialog.current.showModal()}}>
+        <button className="gallery" onClick={()=>{delete dialog.current.dataset.direction;setSelected(item);dialog.current.showModal()}}>
           <Photo id={item[0]} loading="lazy"/>{item[1]} ↗
         </button>
         <p className="mt-2 fs-6">{item[2]}</p>

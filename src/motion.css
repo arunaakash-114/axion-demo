@@ -1,0 +1,144 @@
+﻿/* Native cursors track the OS hotspot without a delayed JS follower. */
+@media (hover:hover) and (pointer:fine) and (forced-colors:none) {
+  body {cursor:url('./pointer.svg') 2 2, auto}
+  body :is(a[href],button:enabled,summary,.pilotTask,.topicOptions input) {
+    cursor:url('./action.svg') 14 14, pointer;
+  }
+  body :is(input:not([type=radio],[type=checkbox],[type=range]),textarea,[contenteditable]) {cursor:text}
+  body :is(video,iframe,select) {cursor:auto}
+  body .roiField input[type=range] {cursor:grab}
+  body .roiField input[type=range]:active {cursor:grabbing}
+  body button.gallery {cursor:zoom-in}
+}
+.clickRing {
+  pointer-events:none;position:fixed;z-index:99;display:none;
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid #94d544;box-shadow:0 0 0 1px #0d161749;
+}
+.signal {
+  position:absolute;left:6%;bottom:9%;display:flex;align-items:center;gap:16px;
+  background:#0c1915e8;backdrop-filter:blur(16px);border:1px solid #ffffff45;
+  border-radius:20px;padding:17px 23px;color:white;
+}
+.signal svg {width:56px;height:52px;flex:none;color:var(--lime)}
+.signal span {font-size:12px;color:#dbe5dd;display:block}
+.signal strong {font-size:clamp(18px,1.6vw,25px);font-weight:620;letter-spacing:-.035em}
+@media(max-width:760px){
+  .signal {gap:10px;padding:10px 14px;border-radius:15px}
+  .signal svg {width:38px;height:36px}
+  .signal span {font-size:11px}
+}
+:is(.contents,.legalIndex) a[aria-current=location] {
+  color:var(--green);background:var(--fog);
+  box-shadow:inset 3px 0 #83bd32;padding-left:12px;
+}
+@keyframes rippleOut {from{transform:translate(-50%,-50%) scale(.48);opacity:.8}to{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+@keyframes glideIn {from {translate:var(--from, -18px) 0;opacity:0}}
+@keyframes liftIn {from {translate:0 12px;opacity:0}}
+@keyframes unfold {from {scale:.94;opacity:.2}}
+@keyframes across {from {scale:0 1}}
+@keyframes revealFrame {from {clip-path:var(--frame);opacity:.4}to{clip-path:var(--open,inset(0))}}
+@keyframes tiltIn {from {rotate:-1.5deg;scale:.96;opacity:.25}}
+@keyframes trace {from {stroke-dashoffset:1}}
+@keyframes dial {from {stroke-dasharray:0 100}}
+@keyframes send {from {transform:translateY(10px);opacity:0}}
+@keyframes timeSweep {from {transform:rotate(-140deg)}}
+@keyframes mark {0%{scale:.25;opacity:.25}70%{scale:1.14}}
+@keyframes readTick {from {transform:scaleX(0)}}
+
+@keyframes softFade {from{opacity:0}}
+@media screen and (prefers-reduced-motion:no-preference) {
+  :root {--ease-out:cubic-bezier(.2,.78,.22,1)}
+  .clickRing {display:block;animation:rippleOut .35s ease-out both}
+  header nav>div:not(:last-child)>a {position:relative}
+  header nav>div:not(:last-child)>a:after {
+    content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;
+    background:#7ab132;transform:scaleX(0);transform-origin:left;transition:transform .23s var(--ease-out);
+  }
+  header nav>div>a:is(:hover,:focus-visible):after {transform:scaleX(1)}
+  header aside a:hover {translate:3px 0}
+  header aside a {transition:translate .2s,background .2s}
+  .logo:hover i {rotate:-6deg}
+  .logo i {transition:rotate .3s}
+  :is(.primary,.more,.secondary,button):active {scale:.975}
+  :is(.primary,.more,.secondary,button) {transition-property:background,color,transform,scale;transition-duration:.2s}
+  .footerGrid.entered>div,.scenarioGrid.entered>div,.showcase.entered>.solutionRow>.solutionLine {
+    animation:liftIn .48s var(--ease-out) backwards
+  }
+  :is(.scenarioGrid.entered,.footerGrid.entered)>:nth-child(2) {animation-delay:65ms}
+  :is(.scenarioGrid.entered,.footerGrid.entered)>:nth-child(3) {animation-delay:130ms}
+  .footerGrid.entered>:nth-child(4) {animation-delay:195ms}
+  .showcase.entered .solutionRow:nth-child(2) .solutionLine {animation-delay:.06s}
+  .showcase.entered .solutionRow:nth-child(3) .solutionLine {animation-delay:.12s}
+  .showcase.entered .solutionRow:nth-child(4) .solutionLine {animation-delay:.18s}
+  .caseStudy li.entered {animation:glideIn .45s var(--ease-out) backwards}
+  .caseStudy li.entered span {animation:mark .42s .15s var(--ease-out) backwards}
+  .caseAnswer.entered {animation:unfold .5s var(--ease-out)}
+  .soft .col-lg-4:nth-child(2)>.entered {animation-delay:.075s}
+  .soft .col-lg-4:nth-child(3)>.entered {animation-delay:.15s}
+
+  /* Hero timing follows the active slide and pause control. */
+  .page-home .hero h1 em {display:inline-block;--frame:inset(0 100% 0 0);animation:revealFrame .68s .16s var(--ease-out) backwards}
+  .page-home .ticks button[aria-pressed=true]:after {
+    height:3px;transform-origin:left;animation:readTick 5s linear both;
+  }
+  .page-home .ticks[data-paused=true] button[aria-pressed=true]:after {animation:none}
+  .page-home .teamImage.entered {--frame:inset(0 20% 0 0 round 24px);animation:revealFrame .7s var(--ease-out)}
+  .page-home .sceneGrid a:nth-child(2).entered {animation-delay:.09s}
+  .page-home .sceneGrid a:last-child.entered {animation-delay:.16s}
+  .page-about-us .cover img {--frame:inset(0 0 0 75%);animation:revealFrame .9s var(--ease-out)}
+  .aboutIntro.entered>div:first-child {animation:glideIn .55s var(--ease-out)}
+  .page-about-us .featureImage.entered {animation:tiltIn .65s var(--ease-out)}
+  .page-solutions .solutionVisual img {--frame:inset(0 0 85% 0);animation:revealFrame .53s var(--ease-out)}
+  .page-solutions .solutionLine button[aria-expanded=true] i {animation:mark .4s var(--ease-out)}
+  .page-help-center details[open] p {animation:glideIn .32s var(--ease-out)}
+  .page-help-center summary:after {transition:rotate .26s}
+  .page-help-center details[open] summary:after {rotate:180deg}
+  .page-help-center .content>label {animation:unfold .55s ease-out}
+  .page-gallery .videoGallery figure.entered {animation:glideIn .58s var(--ease-out)}
+  .page-gallery .videoGallery figure+figure {--from:16px}
+  .page-gallery .gallery.entered {animation:unfold .48s var(--ease-out)}
+  .gallery-view[data-direction] img {animation:glideIn .35s var(--ease-out)}
+  .gallery-view[data-direction=next] img {--from:18px}
+  .page-blogs .postCard.entered .ratio {--frame:inset(0 0 50% 0 round 20px);animation:revealFrame .68s var(--ease-out)}
+  .page-blogs .col-md-6:nth-child(even) .postCard.entered {animation-delay:.09s}
+  .page-contact-us .topicOptions input:checked+span {animation:unfold .32s var(--ease-out)}
+  .page-contact-us .contactMap.entered .mapText {animation:glideIn .55s .12s var(--ease-out) backwards}
+  .page-contact-us .contactLinks a {animation:glideIn .5s .25s var(--ease-out) backwards}
+  .page-contact-us .contactLinks a:last-child {animation-delay:.34s}
+  .page-getting-started .pilotTask:has(:checked) {animation:glideIn .35s var(--ease-out);--from:-6px}
+  .page-getting-started .pilotMeter {transform-origin:left;animation:across .55s var(--ease-out)}
+  .page-sitemap .directoryLink {animation:glideIn .34s var(--ease-out) backwards}
+  .page-sitemap .directoryLink:nth-child(3) {animation-delay:.045s}
+  .page-sitemap .directoryLink:nth-child(n+4) {animation-delay:.09s}
+  .page-privacy-policy .legalIndex {animation:glideIn .45s var(--ease-out)}
+  .page-privacy-policy .legalItem.entered {animation:softFade .55s ease-out}
+  .page-terms-and-conditions .legalItem.entered h2 {animation:glideIn .4s var(--ease-out)}
+  .page-terms-and-conditions .legal h1 {--frame:inset(0 0 90% 0);animation:revealFrame .55s var(--ease-out)}
+
+  /* Individual solution instrument panels. */
+  .signal {animation:liftIn .48s .18s var(--ease-out) backwards}
+  .signalTrace {animation:dial 1s .3s ease-out backwards}
+  .outputBar {transform-origin:0 46px;animation:grow .66s var(--ease-out) backwards}
+  .sendFile {animation:send .6s .35s var(--ease-out) backwards}
+  .powerTrace {stroke-dasharray:1;animation:trace 1.15s .26s ease-out backwards}
+  .clockHand {transform-origin:28px 27px;animation:timeSweep .95s .25s var(--ease-out) backwards}
+  .taskLine {transform-origin:12px center;animation:across .48s var(--ease-out) backwards}
+  .notifyMark {transform-origin:37px 17px;animation:mark .56s .38s ease-out backwards}
+  .page-roi-calculator .roiStats>div {animation:liftIn .45s var(--ease-out) backwards}
+  .roiStats>div:nth-child(2) {animation-delay:.07s}
+  .roiStats>div:last-child {animation-delay:.14s}
+  .estimateResults .chartMarker {animation:mark .5s .75s ease-out backwards}
+
+  /* Each article uses its own image entrance. */
+  .page-shift-handover {--frame:inset(0 65% 0 0)}
+  .page-cycle-counts {--frame:inset(0 32% 0 32% round 36px)}
+  .page-service-dates {--frame:inset(65% 0 0 0)}
+  .page-material-delays {--frame:inset(0 0 0 65%)}
+  .page-downtime-review {--frame:inset(32% 0 32% 0 round 24px)}
+  .page-energy-per-part {--frame:circle(17% at 50% 50%);--open:circle(75% at 50% 50%)}
+  .story .storyCover,.story .storyText img.entered {animation:revealFrame .76s var(--ease-out)}
+  .story .storyTitle p {animation:liftIn .48s .12s var(--ease-out) backwards}
+  :is(.contents,.legalIndex) a {transition:background .22s,box-shadow .22s,padding .22s,color .22s}
+}
+

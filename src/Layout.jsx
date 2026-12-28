@@ -1,4 +1,5 @@
-﻿import { Link } from './navigation'
+import Signal from './Signal'
+import { Link } from './navigation'
 import { sitePath, siteHref } from './sitePaths'
 import { useState } from 'react'
 import './solutions.css'
@@ -22,7 +23,7 @@ export function Page({title,intro,children}){
   const index=solutions.findIndex(s=>s.url===sitePath)
   return <>
     <div className="banner">
-      <div className='cover'><Photo id={photos[index] || covers[title]}/></div>
+      <div className='cover'><Photo id={photos[index] || covers[title]}/>{index>=0 && index<7 && <Signal index={index} example={examples[index]}/>}</div>
       <div className="wrap">
         <small><Link href="/">Home</Link> / {index>=0?<Link href="/solutions">Solutions</Link>:title}</small>
         <h1>{title}</h1><p>{intro}</p>

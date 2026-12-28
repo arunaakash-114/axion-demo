@@ -1,3 +1,4 @@
+import {useReducedMotion} from '../useMotion'
 import { Link } from '../navigation'
 import { Teams, FieldStories } from '../HomeSections'
 import { useEffect, useState } from 'react'
@@ -23,7 +24,9 @@ function Readout({uptime}){
 
 export default function Home(){
   const [current,setCurrent]=useState(0)
-  const [paused,setPaused]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  const reduced=useReducedMotion()
+  const [manualPause,setPaused]=useState(null)
+  const paused=manualPause?.preference===reduced ? manualPause.value : reduced
   useEffect(() => {
     if(paused) return
     const timer = setTimeout(() => setCurrent((current + 1) % slides.length), 5000)
@@ -48,9 +51,9 @@ export default function Home(){
           {[-1,1].map(d=><button key={d} aria-label={d===1?'Next slide':'Previous slide'} onClick={()=>setCurrent((current+d+3)%3)}>
             <i className={'bi bi-arrow-'+(d===1?'right':'left')}/></button>)}
           <span className="ms-3">0{current+1}</span>
-          <div className="ticks">{slides.map(([key],i)=><button key={key} aria-label={'Show slide '+(i+1)} aria-pressed={i===current} onClick={()=>setCurrent(i)}/>)}</div>
+          <div className="ticks" data-paused={paused}>{slides.map(([key],i)=><button key={key} aria-label={'Show slide '+(i+1)} aria-pressed={i===current} onClick={()=>setCurrent(i)}/>)}</div>
           <span>03</span>
-          <button className="playControl" aria-label={paused?'Play slides':'Pause slides'} onClick={()=>setPaused(!paused)}>
+          <button className="playControl" aria-label={paused?'Play slides':'Pause slides'} onClick={()=>setPaused({preference:reduced,value:!paused})}>
             <i className={paused?'bi bi-play-fill':'bi bi-pause-fill'}/>
           </button>
         </div>

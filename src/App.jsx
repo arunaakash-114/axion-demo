@@ -1,3 +1,5 @@
+import {useMotion} from './useMotion'
+import './motion.css'
 import FurtherReading from './FurtherReading'
 import { Link } from './navigation'
 import { sitePath } from './sitePaths'
@@ -50,21 +52,7 @@ document.title = (route?.title ?? 'Page missing') + ' | Axion'
 export default function App(){
   const [open,setOpen] = useState(false)
   const [mobile,setMobile] = useState(false)
-  useEffect(()=>{
-    if(!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    const observer=new IntersectionObserver(entries=>{
-      for(const entry of entries){
-        if(!entry.isIntersecting) continue
-        entry.target.classList.add("entered")
-        observer.unobserve(entry.target)
-      }
-    },{rootMargin:"0px 0px 40px"})
-    document.querySelectorAll("section > .row,.sceneGrid,.projectInvite,section.soft .wrap,.postCard,.storyText img,.legalItem,.featureImage,.videoGallery figure,.contactMap,.contactQuestions,.gallery,.showcase,.content .panel").forEach(element=>{
-      element.classList.add("reveal")
-      observer.observe(element)
-    })
-    return ()=>observer.disconnect()
-  },[])
+  useMotion()
   useEffect(()=>{
     function close(e){
       if(e.key==='Escape' || (e.type==='click' && !e.target.closest('header'))){
