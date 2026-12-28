@@ -1,0 +1,16 @@
+﻿.legal {padding:clamp(36px,6vw,96px) 0}
+.legal h1 {font-size:clamp(36px,5vw,76px)}
+.legalBody {display:grid;grid-template-columns:1fr 2.6fr;gap:6vw;border-top:1px solid var(--line);margin-top:40px;padding-top:44px}
+.legalIndex {position:sticky;top:112px;align-self:start}
+.legalIndex a {display:block;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.legal h2 {font-size:clamp(24px,2.4vw,36px);margin-bottom:15px}
+.legalItem,#questions {scroll-margin-top:110px}
+.legalItem {margin-bottom:44px}
+.legalItem a {color:var(--green);text-decoration:underline}
+.legalItem p {max-width:74ch}
+.footerPolicies {display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){
+  .legalBody {display:block}
+  .legalIndex {position:static;margin-bottom:36px}
+  .footerPolicies {order:3;width:100%;gap:14px}
+}

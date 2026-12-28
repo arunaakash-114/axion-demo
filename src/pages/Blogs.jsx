@@ -1,0 +1,80 @@
+﻿import { Page, Photo } from '../Layout'
+import { posts } from '../posts'
+import '../blogs.css'
+
+const descriptions={
+  3862618:'Engineers discussing a machine on the production floor',
+  3862627:'Engineering team reviewing a laptop beside factory equipment',
+  1108101:'Operator working at a machine station',
+  256297:'Large assemblies on the production floor',
+  3846554:'Laptop and tools on a workshop bench',
+  2760243:'Technician inspecting an industrial assembly',
+  4483610:'Materials stored on warehouse racks',
+  1267338:'Forklift moving stock through a warehouse',
+  209251:'Industrial loading area',
+  236722:'Industrial plant illuminated at night',
+  257736:'Electrical distribution equipment',
+  257700:'Towers and pipework at an industrial plant'
+}
+
+function PostCards({items}){
+  return <div className="row gy-5">{items.map(post=>
+    <article key={post.url} className="col-md-6">
+      <a className="postCard" href={post.url}>
+        <div className="ratio ratio-16x9 mb-4">
+          <Photo id={post.photos[0]} loading="lazy" className="object-fit-cover"/>
+        </div>
+        <small>{post.category}</small>
+        <h2 className="fs-2">{post.title}</h2>
+        <p>{post.intro}</p>
+        <span className="readArticle">Read article <i aria-hidden="true" className="bi bi-arrow-up-right"/></span>
+      </a>
+    </article>)}</div>
+}
+
+export default function Blogs(){
+  return <Page title="Blogs" intro="Practical guides, worked examples and checklists for manufacturing teams.">
+    <PostCards items={posts}/>
+    <a className="more mt-5" href="/help-center">Explore the Help Center →</a>
+  </Page>
+}
+
+export function BlogArticle({post}){
+  const {title,category,photos,intro,sections,checklist}=post
+  const related=post.related.map(index=>posts[index])
+  return <>
+    <article className="story wrap">
+      <div className="storyTitle">
+        <a href="/blogs"><i className="bi bi-arrow-left"/> All blogs</a>
+        <small>{category}</small>
+        <h1>{title}</h1>
+        <p>{intro}</p>
+      </div>
+      <Photo className="storyCover" id={photos[0]} alt={descriptions[photos[0]]} fetchPriority="high"/>
+      <div className="storyLayout">
+        <div className="contents">
+          <small>In this article</small>
+          {sections.map(([heading],i)=><a key={heading} href={'#part-'+i}>{heading}</a>)}
+          <a href="#checklist">Shift checklist</a>
+        </div>
+        <div className="storyText">
+          {sections.map(([heading,first,second],i)=><div key={heading}>
+            <h2 id={'part-'+i}>{heading}</h2>
+            <p>{first}</p><p>{second}</p>
+            {i<2 && <Photo loading="lazy" id={photos[i+1]} alt={descriptions[photos[i+1]]}/>}
+          </div>)}
+          <div id="checklist" className="panel">
+            <h2>Shift checklist</h2>
+            <ul>{checklist.map(item=><li key={item}><i className="bi bi-check-circle"/>{item}</li>)}</ul>
+          </div>
+          <a className="more mt-4" href="/blogs">← Back to all blogs</a>
+        </div>
+      </div>
+    </article>
+    <section className="wrap related">
+      <small>Keep reading</small><h2>Related articles</h2>
+      <PostCards items={related}/>
+    </section>
+  </>
+}
+

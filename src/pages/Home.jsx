@@ -1,0 +1,66 @@
+﻿import { Teams, FieldStories } from '../HomeSections'
+import { useState } from 'react'
+import { SolutionShowcase, Photo } from '../Layout'
+
+const slides=[
+  [1108101,'Smarter factories.', 'Better decisions.', 'Monitor CNC machines, track production and reduce downtime with real-time shop floor insights.','Explore solutions','/solutions',94],
+  [256297,'Every machine.', 'One clear view.', 'Compare output against targets and spot production delays before the shift ends.','Track production','/solutions/production-monitoring',87],
+  [2760243,'Plan maintenance.', 'Protect uptime.', 'Use running hours and service history to schedule work around your production plan.','Plan maintenance','/solutions/maintenance-monitoring',96]
+]
+
+function Readout({uptime}){
+  return <div className="readout">
+    <div className="d-flex align-items-center gap-2"><i className="bi bi-activity"/>Shift overview<span className="ms-auto">Demo</span></div>
+    <div className="metrics"><div><strong>{uptime}%</strong><div>Machine uptime</div></div>
+      <div className="spark" aria-hidden="true">
+        {[38,50,62,43,73,60,75,59,78,91,70,83,74,96].map((height,i)=>
+          <b key={i} style={{height:height+'%',animationDelay:i*35+'ms'}}/>)}
+      </div>
+    </div>
+  </div>
+}
+
+export default function Home(){
+  const [current,setCurrent]=useState(0)
+  const [id,headline,accent,text,cta,href,uptime]=slides[current]
+  return <>
+    <div className="hero">
+      <Photo id={id} key={id} fetchPriority="high"/>
+      <div className="wrap">
+        <div aria-live="polite" className="slide" key={current}>
+          <small>Industrial IoT solutions</small>
+          <h1>{headline}<br/><em>{accent}</em></h1>
+          <p>{text}</p>
+          <div className="d-flex flex-wrap gap-3">
+            <a className="primary" href={href}>{cta}<i className="bi bi-arrow-right"/></a>
+            <a className="secondary" href="/about-us">About Axion<i className="bi bi-arrow-up-right"/></a>
+          </div>
+        </div>
+        <Readout key={uptime} uptime={uptime}/>
+        <div className="controls d-flex align-items-center">
+          {[-1,1].map(d=><button key={d} aria-label={d===1?'Next slide':'Previous slide'} onClick={()=>setCurrent((current+d+3)%3)}>
+            <i className={'bi bi-arrow-'+(d===1?'right':'left')}/></button>)}
+          <span className="ms-3">0{current+1}</span>
+          <div className="ticks">{slides.map(([key],i)=><button key={key} aria-label={'Show slide '+(i+1)} aria-pressed={i===current} onClick={()=>setCurrent(i)}/>)}</div>
+          <span>03</span>
+        </div>
+      </div>
+    </div>
+    <section className="wrap homeSolutions" aria-labelledby="solutions-heading"><small>Our Solutions</small>
+      <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-2">
+        <h2 id="solutions-heading" className="m-0">Connected manufacturing</h2>
+        <a className="more" href="/solutions">View all solutions <i className="bi bi-arrow-right"/></a>
+      </div><SolutionShowcase/>
+    </section>
+    <Teams/>
+    <div className="feature"><section className="wrap"><div className="row align-items-center gx-4 gy-4">
+      <div className="col-lg-6"><Photo id={3862618} className="img-fluid" loading="lazy" alt="Engineers reviewing factory equipment"/></div>
+      <div className="col-lg-6"><small>ROI Calculator</small><h2>What is an hour of uptime worth?</h2>
+      <p>Estimate the first-year return from recovering lost production hours.</p><a className="primary" href="/solutions/roi-calculator">Calculate ROI →</a></div>
+    </div></section></div>
+    <FieldStories/>
+  </>
+}
+
+
+
