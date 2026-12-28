@@ -1,4 +1,6 @@
-﻿import { useState } from 'react'
+﻿import { Link } from './navigation'
+import { sitePath, siteHref } from './sitePaths'
+import { useState } from 'react'
 import './solutions.css'
 import { solutions } from './catalog'
 
@@ -9,7 +11,7 @@ export function Photo({id,alt='',...props}){
   return <img {...props} alt={alt}
     src={`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1600`}
     onError={({currentTarget:img})=>{
-      if(!img.src.includes('/photos/'+id+'.jpg')) img.src='/photos/'+id+'.jpg'
+      if(!img.src.includes('/photos/'+id+'.jpg')) img.src=siteHref('/photos/'+id+'.jpg')
     }}/>
 }
 
@@ -17,12 +19,12 @@ const covers={"Gallery":2760243,"Help Center":3846554,"Blogs":1108101,"Solutions
 const headings=["Plan service around actual use","See where output falls behind","Keep revisions in sync","Trace energy use to each job","Understand every stop","Put the next action in view","Stay connected across the plant"]
 
 export function Page({title,intro,children}){
-  const index=solutions.findIndex(s=>s.url===location.pathname.replace(/\/$/,''))
+  const index=solutions.findIndex(s=>s.url===sitePath)
   return <>
     <div className="banner">
       <div className='cover'><Photo id={photos[index] || covers[title]}/></div>
       <div className="wrap">
-        <small><a href="/">Home</a> / {index>=0?<a href="/solutions">Solutions</a>:title}</small>
+        <small><Link href="/">Home</Link> / {index>=0?<Link href="/solutions">Solutions</Link>:title}</small>
         <h1>{title}</h1><p>{intro}</p>
       </div>
     </div>
@@ -31,7 +33,7 @@ export function Page({title,intro,children}){
         <div className="col-lg-8"><small>How it works</small><h2>{headings[index]}</h2>{children}</div>
         <div className="col-lg-4"><div className="panel"><h3>Plan your setup</h3>
           <p>Discuss your machines, shift patterns and reporting needs with our team.</p>
-          <a className="primary" href="/contact-us">Contact Us ↗</a></div></div>
+          <Link className="primary" href="/contact-us">Contact Us â†—</Link></div></div>
       </div>:children}
     </section>
   </>
@@ -71,12 +73,12 @@ export function SolutionShowcase({start=0, heading: Heading='h3'}){
               {title}
             </button>
           </Heading>
-          <a href={url} aria-label={'Open '+title}><i className="bi bi-arrow-up-right" aria-hidden="true"/></a>
+          <Link href={url} aria-label={'Open '+title}><i className="bi bi-arrow-up-right" aria-hidden="true"/></Link>
         </div>
         <div id={'preview-'+i} hidden={!active}>
           <div className="solutionCopy">
             <p>{description}</p>
-            <a href={url}>{i===7?'Calculate ROI':'Explore solution'} <i className="bi bi-arrow-right"/></a>
+            <Link href={url}>{i===7?'Calculate ROI':'Explore solution'} <i className="bi bi-arrow-right"/></Link>
           </div>
           {active && <div className="solutionVisual">
             <Photo id={photos[i]} loading="lazy"/>
@@ -91,4 +93,5 @@ export function SolutionShowcase({start=0, heading: Heading='h3'}){
     })}
   </div>
 }
+
 

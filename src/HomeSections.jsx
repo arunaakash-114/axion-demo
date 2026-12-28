@@ -1,4 +1,5 @@
-﻿import {useState} from 'react'
+import { Link } from './navigation'
+import {useState} from 'react'
 import {Photo} from './Layout'
 import './home.css'
 
@@ -42,7 +43,7 @@ export function Teams(){
         <div aria-live="polite">
           <div className="teamDetail" key={team.role}>
             <h3>{team.question}</h3><p>{team.text}</p>
-            <a className="more" href={'/solutions/'+team.link}>{team.label}<i className="bi bi-arrow-right"/></a>
+            <Link className="more" href={'/solutions/'+team.link}>{team.label}<i className="bi bi-arrow-right"/></Link>
           </div>
         </div>
       </div>
@@ -61,15 +62,15 @@ export function FieldStories(){
     <small>Inside the factory</small>
     <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
       <h2 className="m-0">Beyond the machine</h2>
-      <a className="more" href="/gallery">View gallery <i className="bi bi-arrow-right"/></a>
+      <Link className="more" href="/gallery">View gallery <i className="bi bi-arrow-right"/></Link>
     </div>
     <div className="sceneGrid">
       {scenes.map(([id,title,alt,body,slug])=>
-        <a href={'/solutions/'+slug} key={id}>
+        <Link href={'/solutions/'+slug} key={id}>
           <Photo id={id} alt={alt} loading="lazy"/>
           <i className="bi bi-arrow-up-right"/>
           <div><h3>{title}</h3><p>{body}</p></div>
-        </a>)}
+        </Link>)}
     </div>
   </section>
 }
@@ -82,7 +83,7 @@ export function ProjectInvite(){
         <small>Start a project</small>
         <h2>Which machine would you start with?</h2>
         <p>Tell us what you run, how you track it today and the first question you want your production data to answer.</p>
-        <a className="primary" href="/contact-us">Discuss your project <i className="bi bi-arrow-up-right"/></a>
+        <Link className="primary" href="/contact-us">Discuss your project <i className="bi bi-arrow-up-right"/></Link>
       </div>
     </div>
   </section>

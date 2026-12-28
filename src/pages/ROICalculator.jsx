@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+import { Link } from '../navigation'
+import { useState } from 'react'
 import { Page } from '../Layout'
 export default function ROICalculator(){
   const [values,setValues]=useState([10,100,5000])
@@ -23,7 +24,7 @@ export default function ROICalculator(){
       <p>Recovering 10 hours each month at 100 per hour gives 12,000 over a year. With first-year costs of 5,000, the net benefit is 7,000 and the estimated ROI is 140%. The example assumes the same gain every month.</p>
       <button className="primary mt-3" onClick={()=>setValues([10,100,5000])}>Use example values</button>
     </div>
-    <a className="d-inline-block mt-4" href="/solutions/downtime">Find recoverable downtime →</a>
+    <Link className="d-inline-block mt-4" href="/solutions/downtime">Find recoverable downtime →</Link>
   </Page>
 }
 

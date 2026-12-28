@@ -1,4 +1,5 @@
-﻿import {Page} from '../Layout'
+import { Link } from '../navigation'
+import {Page} from '../Layout'
 import {useState} from 'react'
 
 const groups=[
@@ -29,6 +30,6 @@ export default function HelpCenter(){
       <h2 className="fs-2">{heading}</h2>
       {items.map(([q,a])=><details key={q}><summary>{q}</summary><p className="mt-3 mb-0">{a}</p></details>)}
     </div>)}
-    <div className="mt-5 d-flex gap-4 flex-wrap align-items-center"><a className="primary" href="/contact-us">Contact Us ↗</a><a href="/solutions/roi-calculator">Estimate ROI →</a></div>
+    <div className="mt-5 d-flex gap-4 flex-wrap align-items-center"><Link className="primary" href="/contact-us">Contact Us ↗</Link><Link href="/solutions/roi-calculator">Estimate ROI →</Link></div>
   </Page>
 }

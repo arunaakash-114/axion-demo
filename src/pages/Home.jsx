@@ -1,4 +1,5 @@
-﻿import { Teams, FieldStories } from '../HomeSections'
+import { Link } from '../navigation'
+import { Teams, FieldStories } from '../HomeSections'
 import { useState } from 'react'
 import { SolutionShowcase, Photo } from '../Layout'
 
@@ -32,8 +33,8 @@ export default function Home(){
           <h1>{headline}<br/><em>{accent}</em></h1>
           <p>{text}</p>
           <div className="d-flex flex-wrap gap-3">
-            <a className="primary" href={href}>{cta}<i className="bi bi-arrow-right"/></a>
-            <a className="secondary" href="/about-us">About Axion<i className="bi bi-arrow-up-right"/></a>
+            <Link className="primary" href={href}>{cta}<i className="bi bi-arrow-right"/></Link>
+            <Link className="secondary" href="/about-us">About Axion<i className="bi bi-arrow-up-right"/></Link>
           </div>
         </div>
         <Readout key={uptime} uptime={uptime}/>
@@ -49,14 +50,14 @@ export default function Home(){
     <section className="wrap homeSolutions" aria-labelledby="solutions-heading"><small>Our Solutions</small>
       <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-2">
         <h2 id="solutions-heading" className="m-0">Connected manufacturing</h2>
-        <a className="more" href="/solutions">View all solutions <i className="bi bi-arrow-right"/></a>
+        <Link className="more" href="/solutions">View all solutions <i className="bi bi-arrow-right"/></Link>
       </div><SolutionShowcase/>
     </section>
     <Teams/>
     <div className="feature"><section className="wrap"><div className="row align-items-center gx-4 gy-4">
       <div className="col-lg-6"><Photo id={3862618} className="img-fluid" loading="lazy" alt="Engineers reviewing factory equipment"/></div>
       <div className="col-lg-6"><small>ROI Calculator</small><h2>What is an hour of uptime worth?</h2>
-      <p>Estimate the first-year return from recovering lost production hours.</p><a className="primary" href="/solutions/roi-calculator">Calculate ROI →</a></div>
+      <p>Estimate the first-year return from recovering lost production hours.</p><Link className="primary" href="/solutions/roi-calculator">Calculate ROI →</Link></div>
     </div></section></div>
     <FieldStories/>
   </>

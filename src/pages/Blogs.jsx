@@ -1,4 +1,5 @@
-﻿import { Page, Photo } from '../Layout'
+import { Link } from '../navigation'
+import { Page, Photo } from '../Layout'
 import { posts } from '../posts'
 import '../blogs.css'
 
@@ -20,7 +21,7 @@ const descriptions={
 function PostCards({items}){
   return <div className="row gy-5">{items.map(post=>
     <article key={post.url} className="col-md-6">
-      <a className="postCard" href={post.url}>
+      <Link className="postCard" href={post.url}>
         <div className="ratio ratio-16x9 mb-4">
           <Photo id={post.photos[0]} loading="lazy" className="object-fit-cover"/>
         </div>
@@ -28,14 +29,14 @@ function PostCards({items}){
         <h2 className="fs-2">{post.title}</h2>
         <p>{post.intro}</p>
         <span className="readArticle">Read article <i aria-hidden="true" className="bi bi-arrow-up-right"/></span>
-      </a>
+      </Link>
     </article>)}</div>
 }
 
 export default function Blogs(){
   return <Page title="Blogs" intro="Practical guides, worked examples and checklists for manufacturing teams.">
     <PostCards items={posts}/>
-    <a className="more mt-5" href="/help-center">Explore the Help Center →</a>
+    <Link className="more mt-5" href="/help-center">Explore the Help Center →</Link>
   </Page>
 }
 
@@ -45,7 +46,7 @@ export function BlogArticle({post}){
   return <>
     <article className="story wrap">
       <div className="storyTitle">
-        <a href="/blogs"><i className="bi bi-arrow-left"/> All blogs</a>
+        <Link href="/blogs"><i className="bi bi-arrow-left"/> All blogs</Link>
         <small>{category}</small>
         <h1>{title}</h1>
         <p>{intro}</p>
@@ -54,8 +55,8 @@ export function BlogArticle({post}){
       <div className="storyLayout">
         <div className="contents">
           <small>In this article</small>
-          {sections.map(([heading],i)=><a key={heading} href={'#part-'+i}>{heading}</a>)}
-          <a href="#checklist">Shift checklist</a>
+          {sections.map(([heading],i)=><Link key={heading} href={'#part-'+i}>{heading}</Link>)}
+          <Link href="#checklist">Shift checklist</Link>
         </div>
         <div className="storyText">
           {sections.map(([heading,first,second],i)=><div key={heading}>
@@ -67,7 +68,7 @@ export function BlogArticle({post}){
             <h2>Shift checklist</h2>
             <ul>{checklist.map(item=><li key={item}><i className="bi bi-check-circle"/>{item}</li>)}</ul>
           </div>
-          <a className="more mt-4" href="/blogs">← Back to all blogs</a>
+          <Link className="more mt-4" href="/blogs">← Back to all blogs</Link>
         </div>
       </div>
     </article>

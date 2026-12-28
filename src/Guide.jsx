@@ -1,4 +1,5 @@
-﻿import { guides } from './guides'
+import { Link } from './navigation'
+import { guides } from './guides'
 import { solutions } from './catalog'
 
 export default function Guide({page}){
@@ -22,7 +23,7 @@ export default function Guide({page}){
         <div className="col-lg-6"><div className="panel bg-white"><small>{page==='Contact Us'?'Sample enquiry':'Shop floor example'}</small><p>{example}</p></div></div>
         <div className="col-lg-6 ps-lg-5">
           <h3>{faq[0]}</h3><p>{faq[1]}</p>
-          <a className="more" href={related.url}>{related.title} <i className="bi bi-arrow-right"/></a>
+          <Link className="more" href={related.url}>{related.title} <i className="bi bi-arrow-right"/></Link>
         </div>
       </div>
     </div>

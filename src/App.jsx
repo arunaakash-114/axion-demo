@@ -1,4 +1,6 @@
-﻿import PrivacyPolicy from './pages/PrivacyPolicy'
+﻿import { Link } from './navigation'
+import { sitePath } from './sitePaths'
+import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsConditions from './pages/TermsConditions'
 import Footer from './Footer'
 import { ProjectInvite } from './HomeSections'
@@ -27,7 +29,7 @@ const menu = ["Home","About Us","Solutions","Help Center","Gallery","Blogs","Con
 }))
 const components = [Home, AboutUs, Solutions, HelpCenter, Gallery, Blogs, ContactUs, MaintenanceMonitoring, ProductionMonitoring, ProgramTransfer, EnergyMonitoring, Downtime, SmartOperatorDashboard, MobileApplications, ROICalculator, PrivacyPolicy, TermsConditions]
 const routes = [...menu,...solutions,{title:"Privacy Policy",url:"/privacy-policy"},{title:"Terms & Conditions",url:"/terms-and-conditions"},...posts]
-const path = location.pathname.replace(/\/$/,'') || '/'
+const path = sitePath || '/'
 const index = routes.findIndex(item=>item.url===path)
 const CurrentPage = index>=components.length ? BlogArticle : components[index]
 document.title = (routes[index]?.title ?? 'Page missing') + ' | Axion'
@@ -66,20 +68,21 @@ export default function App(){
   },[])
   return <>
     <header><div className="bar">
-      <a href="/" className="logo"><i/>Axion</a>
-      <button className="toggle" aria-expanded={mobile} onClick={()=>setMobile(!mobile)}>{mobile?"Close ×":"Menu ☰"}</button>
+      <Link href="/" className="logo"><i/>Axion</Link>
+      <button className="toggle" aria-expanded={mobile} onClick={()=>setMobile(!mobile)}>{mobile?"Close Ã—":"Menu â˜°"}</button>
       <nav className={mobile?'visible':''}>
         {menu.map(({title,url})=><div key={url} className={path===url || path.startsWith(url+'/')?'active':''}>
-          <a href={url}>{title}{url==="/contact-us" && <i className="bi bi-arrow-up-right ms-2"/>}</a>
+          <Link href={url}>{title}{url==="/contact-us" && <i className="bi bi-arrow-up-right ms-2"/>}</Link>
           {url==='/solutions' && <>
             <button aria-label="Toggle solutions" aria-expanded={open} onClick={()=>setOpen(!open)}><i className="bi bi-chevron-down"/></button>
-            {open && <aside>{solutions.map(s=><a key={s.url} href={s.url}>{s.title}</a>)}</aside>}
+            {open && <aside>{solutions.map(s=><Link key={s.url} href={s.url}>{s.title}</Link>)}</aside>}
           </>}
         </div>)}
       </nav>
     </div></header>
-    <main className={"page-"+(path.slice(1).split("/").pop() || "home")}>{CurrentPage?<CurrentPage post={routes[index]}/>:<section><h1>Page missing</h1><a href="/">Return home</a></section>}<Guide page={routes[index]?.title}/>{CurrentPage===Home && <ProjectInvite/>}</main>
+    <main className={"page-"+(path.slice(1).split("/").pop() || "home")}>{CurrentPage?<CurrentPage post={routes[index]}/>:<section><h1>Page missing</h1><Link href="/">Return home</Link></section>}<Guide page={routes[index]?.title}/>{CurrentPage===Home && <ProjectInvite/>}</main>
     <Footer/>
   </>
 }
+
 

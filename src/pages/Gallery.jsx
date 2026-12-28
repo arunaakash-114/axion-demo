@@ -1,4 +1,5 @@
-﻿import {useRef,useState} from 'react'
+import { Link } from '../navigation'
+import {useRef,useState} from 'react'
 import { Page, Photo } from '../Layout'
 const items=[
   [1108101,'Machine operation','An operator works at a machine station. A useful shift record pairs the active job with the last accepted part count.','smart-operator-dashboard'],
@@ -25,7 +26,7 @@ export default function Gallery(){
       </div>)}</div>
     <dialog ref={dialog} aria-label={selected[1]} className="gallery-view"><button className="float-end" onClick={()=>dialog.current.close()}>Close ×</button>
       <Photo id={selected[0]} alt={selected[1]}/><h3 className="mt-3">{selected[1]}</h3><p>{selected[2]}</p>
-      <a href={"/solutions/"+selected[3]}>Explore related solution →</a></dialog>
+      <Link href={"/solutions/"+selected[3]}>Explore related solution →</Link></dialog>
   </Page>
 }
 

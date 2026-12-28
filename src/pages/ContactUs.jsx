@@ -1,4 +1,5 @@
-﻿import {Page} from '../Layout'
+import { Link } from '../navigation'
+import {Page} from '../Layout'
 import {contact} from '../contact'
 
 function MapView(){
@@ -10,9 +11,9 @@ function MapView(){
       <h2>Plan your visit</h2>
       <address>{address}</address>
       <p>Please confirm your appointment and arrival time by email before travelling.</p>
-      <a className="primary" href={external} target="_blank" rel="noreferrer">
+      <Link className="primary" href={external} target="_blank" rel="noreferrer">
         Get directions <i className="bi bi-arrow-up-right"/>
-      </a>
+      </Link>
     </div>
     <iframe loading="lazy" src={mapURL} title="Gandhipuram, Coimbatore" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
   </div>
@@ -30,10 +31,10 @@ export default function ContactUs(){
         <small>Get in touch</small><h2>Discuss your project</h2>
         <p>Planning a pilot or expanding to a second site? Share your machine count, controller models and the first problem you want to solve.</p>
         <div className="contactLinks">
-          <a href={'mailto:'+contact.email}><i className="bi bi-envelope"/>{contact.email}</a>
-          {contact.phone && <a href={'tel:'+contact.phone}><i className="bi bi-telephone"/>{contact.phone}</a>}
-          <a href="#map"><i className="bi bi-geo-alt"/>View map</a>
-          <a href="/help-center"><i className="bi bi-question-circle"/>Visit the Help Center</a>
+          <Link href={'mailto:'+contact.email}><i className="bi bi-envelope"/>{contact.email}</Link>
+          {contact.phone && <Link href={'tel:'+contact.phone}><i className="bi bi-telephone"/>{contact.phone}</Link>}
+          <Link href="#map"><i className="bi bi-geo-alt"/>View map</Link>
+          <Link href="/help-center"><i className="bi bi-question-circle"/>Visit the Help Center</Link>
         </div>
       </div>
       <div className="col-lg-7">
@@ -60,7 +61,7 @@ export default function ContactUs(){
       <small>Common questions</small><h2>Before you get in touch</h2>
       <details><summary>Can I request a product demonstration?</summary><p>Choose Product demonstration in the form. Include the workflow you want to see, who will attend and a suitable time with your time zone.</p></details>
       <details><summary>What details help with a reporting issue?</summary><p>Include the machine ID, shift, time of the event and the readings you expected and observed. Remove any confidential information before attaching a screenshot in your email app.</p></details>
-      <details><summary>Can I estimate savings before a meeting?</summary><p>Use your estimated recoverable hours, hourly value and first-year costs in the <a href="/solutions/roi-calculator">ROI calculator</a>.</p></details>
+      <details><summary>Can I estimate savings before a meeting?</summary><p>Use your estimated recoverable hours, hourly value and first-year costs in the <Link href="/solutions/roi-calculator">ROI calculator</Link>.</p></details>
     </div>
   </Page>
 }

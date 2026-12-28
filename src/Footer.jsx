@@ -1,4 +1,5 @@
-﻿import { solutions } from './catalog'
+import { Link } from './navigation'
+import { solutions } from './catalog'
 import { contact } from './contact'
 import './contact.css'
 
@@ -9,35 +10,35 @@ export default function Footer(){
     <div className="wrap">
       <div className="footerGrid">
         <div className="footerBrand">
-          <a href="/" className="logo"><i/>Axion</a>
+          <Link href="/" className="logo"><i/>Axion</Link>
           <p>Machine monitoring, maintenance planning and production insights for connected factories.</p>
-          <a className="primary" href="/contact-us">Discuss your project <i className="bi bi-arrow-up-right"/></a>
+          <Link className="primary" href="/contact-us">Discuss your project <i className="bi bi-arrow-up-right"/></Link>
         </div>
         <div>
           <h2>Solutions</h2>
-          {solutions.map(item=><a href={item.url} key={item.url}>{item.title}</a>)}
+          {solutions.map(item=><Link href={item.url} key={item.url}>{item.title}</Link>)}
         </div>
         <div>
           <h2>Explore</h2>
-          <a href="/about-us">About Us</a>
-          <a href="/solutions">All Solutions</a>
-          <a href="/gallery">Gallery</a>
-          <a href="/blogs">Blogs</a>
-          <a href="/help-center">Help Center</a>
+          <Link href="/about-us">About Us</Link>
+          <Link href="/solutions">All Solutions</Link>
+          <Link href="/gallery">Gallery</Link>
+          <Link href="/blogs">Blogs</Link>
+          <Link href="/help-center">Help Center</Link>
         </div>
         <div>
           <h2>Get in touch</h2>
-          <a href={'mailto:'+contact.email}><i className="bi bi-envelope"/> {contact.email}</a>
-          {contact.phone && <a href={'tel:'+contact.phone}>{contact.phone}</a>}
-          <a href="/contact-us#map"><i className="bi bi-geo-alt"/> {contact.address || 'Map view'}</a>
-          <a href="/contact-us#enquiry">Contact form ↗</a>
+          <Link href={'mailto:'+contact.email}><i className="bi bi-envelope"/> {contact.email}</Link>
+          {contact.phone && <Link href={'tel:'+contact.phone}>{contact.phone}</Link>}
+          <Link href="/contact-us#map"><i className="bi bi-geo-alt"/> {contact.address || 'Map view'}</Link>
+          <Link href="/contact-us#enquiry">Contact form ↗</Link>
         </div>
       </div>
       <div className="footerBase">
         <span>© {year} Axion</span>
         <div className="footerPolicies">
-          <a href="/privacy-policy">Privacy Policy</a>
-          <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
         </div>
         <button onClick={()=>window.scrollTo(0,0)}>Back to top <i className="bi bi-arrow-up"/></button>
       </div>
