@@ -1,13 +1,18 @@
-﻿export const posts = [
+export const posts = [
   {
     "url": "/blogs/shift-handover",
-    "related": [1,3],
+    "related": [
+      1,
+      3
+    ],
     "category": "Shift management",
     "title": "Write a handover the next shift can use",
     "photos": [
       3862618,
       1108101,
-      3862627
+      3862627,
+      4483613,
+      3862628
     ],
     "intro": "A count of 480 means little if the next operator cannot tell how many pieces passed inspection. Give the incoming shift a starting point they can verify.",
     "sections": [
@@ -25,6 +30,16 @@
         "Read the note back together",
         "Ask the incoming operator to describe the next action using only the handover note. A question about which tray, which revision or which count to trust points to a missing field. Add that detail while both people are available.",
         "After a week, look at the questions that still interrupt the first few minutes of each shift. Keep the fields that resolve those questions and remove duplicated entries."
+      ],
+      [
+        "Write down what changed after the count",
+        "A handover can go stale between the last count and the shift meeting. Put a time beside each figure and reserve a final line for late changes. If inspection releases a tray at 15:28, the person doing the handover can update a single entry without rewriting the whole report.",
+        "Keep the earlier reading visible when it explains a decision. If the planner reduced the next run after inspection released nine pieces, the note should connect that decision to the revised quantity."
+      ],
+      [
+        "Test the handover on the next shift",
+        "Ask the next lead to find three things without calling the previous shift. How many parts still need to be made? Which tray is waiting for a decision? Who will update the order? A missing answer gives the team a specific field to improve.",
+        "Try the revised format on five handovers. Count how often the incoming team has to call back for clarification. If the same question returns, replace a free-text note with a short prompt that names the missing detail."
       ]
     ],
     "checklist": [
@@ -35,13 +50,18 @@
   },
   {
     "url": "/blogs/cycle-counts",
-    "related": [0,5],
+    "related": [
+      0,
+      5
+    ],
     "category": "Production",
     "title": "Why the cycle counter can mislead you",
     "photos": [
       256297,
       1108101,
-      3846554
+      3846554,
+      3862638,
+      3862636
     ],
     "intro": "A counter can show 100 completed cycles while only 184 good pieces reach the next operation. Here is how to reconcile a two-part fixture with the inspection record.",
     "sections": [
@@ -59,6 +79,16 @@
         "Handle rework without double counting",
         "A rejected piece may return to the machine and trigger another cycle. Keep its original identity in the job record so a second pass does not appear as a new piece. Update its status when inspection releases it.",
         "Check the result against the physical transfer to the next operation. If the figures disagree, start with a short time window and look for trial runs, partial loads or parts still in inspection."
+      ],
+      [
+        "Follow one tray through inspection",
+        "Choose a tray that stays together from machining through inspection. Give it a temporary identifier in the shift log. Record the number of loaded positions, the number of parts unloaded and the number accepted. Leave pending pieces in their own column until someone confirms their status.",
+        "For example, a tray containing 24 pieces might have 20 accepted, one rejected and three still waiting. All 24 pieces are accounted for, but only 20 belong in the released total. If the three pass tomorrow, update the tray record before adding them to a dispatch list."
+      ],
+      [
+        "Set a rule for jobs across shifts",
+        "Some teams measure activity by the shift in which the machine ran. Others report finished goods when inspection releases them. Both figures are useful, but they answer different questions. Give each report a name and record both timestamps.",
+        "At the end of a pilot, ask production and quality to reconcile one order independently. If the totals differ, check the time window, fixture loading and treatment of held parts before changing the counter settings."
       ]
     ],
     "checklist": [
@@ -69,13 +99,18 @@
   },
   {
     "url": "/blogs/service-dates",
-    "related": [4,0],
+    "related": [
+      4,
+      0
+    ],
     "category": "Service planning",
     "title": "Turn running hours into a service date",
     "photos": [
       1108101,
       2760243,
-      3862618
+      3862618,
+      3862628,
+      3862638
     ],
     "intro": "The same 60 remaining machine hours can mean three days or more than a week. Translate the meter reading into a calendar window using the actual production plan.",
     "sections": [
@@ -93,6 +128,16 @@
         "Keep the forecast current",
         "Record the forecast next to the meter reading and its timestamp. Share the expected window with the production planner and the person coordinating service so both are working from the same assumptions.",
         "When a rush order changes the loading plan, replace completed days with actual readings and recalculate the remaining time. After service, record the completion reading so the next forecast starts from a known point."
+      ],
+      [
+        "Plan for a change in workload",
+        "A service forecast is only as current as the job plan behind it. Suppose a machine has 36 operating hours remaining. At six hours a day it reaches the threshold after six working days. A new order that doubles daily use moves that point to the third day.",
+        "For each planned service, keep a space for the next meter check. Agree who will review the reading when production adds overtime, moves a job or changes the shift pattern. Use the interval and conditions specified for the equipment."
+      ],
+      [
+        "Close the service record",
+        "After the work is complete, capture the date, meter reading, work order and any follow-up actions. If a counter changed during the work, make that change explicit so the next planner understands why the number differs from the previous reading.",
+        "Review the last few forecasts against actual running hours. A repeated difference may come from counting an entire staffed shift as running time. Use the observed operating pattern to refine the next estimate."
       ]
     ],
     "checklist": [
@@ -103,13 +148,18 @@
   },
   {
     "url": "/blogs/material-delays",
-    "related": [4,1],
+    "related": [
+      4,
+      1
+    ],
     "category": "Materials",
     "title": "Look upstream when machines wait",
     "photos": [
       4483610,
       1267338,
-      209251
+      209251,
+      4483775,
+      4483609
     ],
     "intro": "A machine waiting for stock gives you one visible symptom. Four timestamps reveal whether to review replenishment, delivery or the return to production.",
     "sections": [
@@ -127,6 +177,16 @@
         "Test a change on comparable jobs",
         "If several deliveries consistently take around half an hour, review whether the current request point gives the materials team enough notice. Try an earlier request on one product family and record the same timestamps again.",
         "Compare minutes lost per delivery before and after the trial. Check whether the earlier request also increased the number of kits waiting beside the line. Include both results in the review."
+      ],
+      [
+        "Check where the queue builds up",
+        "One request can pass through picking, staging and transport. For a short review, add the time the kit became ready for collection. If it was ready ten minutes before the machine stopped, a faster picking process would have little effect on that particular delay.",
+        "Walk the route with the materials team. Look for places where a kit is physically available but its location or job number is unclear. Record the location where the receiving operator expects to find it."
+      ],
+      [
+        "Compare like-for-like deliveries",
+        "A week with more orders can produce more delay minutes even when each delivery improves. Divide the total minutes lost by the number of deliveries to make the comparison clearer. Include deliveries that arrived on time.",
+        "For example, 60 lost minutes across 15 deliveries equals four minutes per delivery. The next week, 72 minutes across 24 deliveries equals three. The total rose, yet the average delay fell. Check both measures when deciding whether to extend the trial."
       ]
     ],
     "checklist": [
@@ -137,13 +197,18 @@
   },
   {
     "url": "/blogs/downtime-review",
-    "related": [3,2],
+    "related": [
+      3,
+      2
+    ],
     "category": "Maintenance",
     "title": "Where to start with downtime",
     "photos": [
       2760243,
       256297,
-      3862627
+      3862627,
+      3862149,
+      4483613
     ],
     "intro": "The longest breakdown can dominate a shift meeting. Adding up repeated short stops can reveal a larger opportunity hiding in the log.",
     "sections": [
@@ -161,6 +226,16 @@
         "Give the review a specific outcome",
         "Pick one recurring cause and ask the operator to walk through a recent example. In this case, compare material request times with the last available kit. Assign someone to test an earlier replenishment signal on the next comparable shift.",
         "At the follow-up, compare the number of waits and the minutes lost per scheduled production hour. Looking at both figures helps distinguish fewer interruptions from faster recovery."
+      ],
+      [
+        "Separate the symptom from the cause",
+        "A stopped line can carry several labels depending on who recorded the event. An operator may write “waiting,” while a planner records “tooling.” Preserve both notes and ask what was missing at the moment production could have resumed.",
+        "Use the answer to agree on one reporting category and a separate observation. This keeps the minutes in one place without losing useful context. Revisit unknown causes at the end of the shift while the people involved are available."
+      ],
+      [
+        "Check whether the change lasted",
+        "Choose a comparable week and measure lost minutes per scheduled hour. A line with 90 minutes of stops over 30 scheduled hours lost three minutes per hour. A later week with 80 minutes over 20 hours lost four minutes per hour.",
+        "The shorter week looks better in total minutes but worse once the schedule is considered. Put both the total and the rate in the review and note any change in product mix before assigning the next action."
       ]
     ],
     "checklist": [
@@ -171,13 +246,18 @@
   },
   {
     "url": "/blogs/energy-per-part",
-    "related": [1,4],
+    "related": [
+      1,
+      4
+    ],
     "category": "Energy",
     "title": "Compare energy per part",
     "photos": [
       236722,
       257736,
-      257700
+      257700,
+      3862636,
+      3862153
     ],
     "intro": "A batch can use less electricity overall and still consume more energy per accepted part. Compare two runs with a consistent meter boundary and production count.",
     "sections": [
@@ -195,6 +275,16 @@
         "Look for the source of the difference",
         "Place the job timeline next to the meter readings. Check for long gaps between batches, changes in rejected quantity or other equipment operating on the shared meter. Each can change the ratio without a change in the machine itself.",
         "If a period produced no accepted parts, record its consumption separately. Dividing by zero gives no useful per-part figure. Keep those periods visible so idle consumption remains part of the wider review."
+      ],
+      [
+        "Account for the gaps between batches",
+        "A meter can keep advancing while a machine waits for tools or inspection. Mark the start and end of the gap and record the energy used during it. Decide whether that interval belongs to a batch or to a separate idle period, then keep the same convention for future comparisons.",
+        "For example, a 12 kWh gap between two orders should appear once in the shift total. If the energy is already included in the first order’s closing reading, adding it again as idle energy would overstate consumption."
+      ],
+      [
+        "Build a weekly comparison",
+        "Keep one row per run with the job ID, meter boundary, accepted count and total energy. To calculate a combined figure, add all the energy readings and divide by the total accepted pieces. A simple average of the individual ratios gives a small run the same weight as a large one.",
+        "Using the two example batches, 690 kWh divided by 330 parts gives about 2.09 kWh per accepted part. Keep the individual jobs visible beside that figure so a change in batch size does not hide a process issue."
       ]
     ],
     "checklist": [

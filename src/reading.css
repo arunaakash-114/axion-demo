@@ -1,0 +1,28 @@
+﻿.readingBlock {border-top:1px solid var(--line)}
+.readingBlock h2 {font-size:clamp(30px,3vw,49px);margin-bottom:20px}
+.readingBlock p {font-size:16px;line-height:1.7;margin-bottom:18px}
+.readingBlock .featureImage {aspect-ratio:1.25;object-position:center 40%}
+.caseStudy .featureImage {aspect-ratio:1.85}
+.caseStudy ol {list-style:none;padding:0;margin:0}
+.caseStudy li {display:flex;gap:18px;padding:19px 0;border-top:1px solid var(--line)}
+.caseStudy li>span {font-size:13px;font-weight:650;background:var(--fog);border-radius:50%;width:38px;height:38px;flex:none;display:grid;place-items:center}
+.caseStudy h3 {font-size:20px;margin-bottom:6px}
+.caseStudy li p,.caseAnswer p {margin:0;font-size:15px}
+.caseAnswer {padding:24px;border-radius:20px;background:var(--ink);color:white}
+.caseAnswer h3 {color:var(--lime)}
+.caseAnswer p {color:#edf4ed}
+.observation {padding:18px 22px;background:var(--fog);border-radius:16px;margin:0 0 20px;max-width:78ch}
+.observation small {margin-bottom:8px}
+.gallery-view {max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
+.gallery-view img {max-height:43vh}
+.gallery-view p {margin-bottom:14px;font-size:16px}
+.gallery-view .photoControls {min-height:44px}
+@media(max-width:700px){
+  .readingBlock .featureImage {aspect-ratio:1.6}
+  .caseStudy li {gap:12px}
+  .gallery-view {padding:16px}
+  .gallery-view img {max-height:34vh}
+}
+@media print {
+  .page-roi-calculator .readingBlock {display:none}
+}

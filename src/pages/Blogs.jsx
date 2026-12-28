@@ -5,6 +5,14 @@ import { posts } from '../posts'
 import '../blogs.css'
 
 const descriptions={
+  4483613:'Two workers discussing a task outside the building',
+  3862628:'Colleagues reviewing a printed chart',
+  3862638:'Technician inspecting equipment at a workstation',
+  3862636:'Hands comparing charts and written notes',
+  4483775:'Warehouse team member walking between stocked racks',
+  4483609:'Storage aisle with marked warehouse bays',
+  3862149:'Team reviewing readings on monitors',
+  3862153:'Laptop, notebook and printed documents on a desk',
   3862618:'Engineers discussing a machine on the production floor',
   3862627:'Engineering team reviewing a laptop beside factory equipment',
   1108101:'Operator working at a machine station',
@@ -53,7 +61,7 @@ export function BlogArticle({post}){
     <article className="story wrap">
       <div className="storyTitle">
         <Link href="/blogs"><i className="bi bi-arrow-left"/> All blogs</Link>
-        <small>{category}</small>
+        <small>{category} · {Math.ceil(sections.flat().join(" ").split(/\s+/).length/200)} min read</small>
         <h1>{title}</h1>
         <p>{intro}</p>
       </div>
@@ -68,7 +76,7 @@ export function BlogArticle({post}){
           {sections.map(([heading,first,second],i)=><div key={heading}>
             <h2 id={'part-'+i}>{heading}</h2>
             <p>{first}</p><p>{second}</p>
-            {i<2 && <Photo loading="lazy" id={photos[i+1]} alt={descriptions[photos[i+1]]}/>}
+            {i<photos.length-1 && <Photo loading="lazy" id={photos[i+1]} alt={descriptions[photos[i+1]]}/>}
           </div>)}
           <div id="checklist" className="panel">
             <h2>Shift checklist</h2>

@@ -14,8 +14,9 @@ assert.equal(urls.length,25)
 for(const width of [375,320,768,1051,1440]){
 await p.setViewportSize({width,height:900})
 for(const url of urls){
-await p.goto(url)
+await p.goto(url,{waitUntil:'domcontentloaded'})
 await p.waitForSelector('h1',{timeout:2500})
+if(url!=='/gallery'&&!url.startsWith('/blogs/'))assert.equal(await p.locator('.readingBlock').count(),1,url)
 assert(!/couldn’t display|Page not found/.test(await p.innerText('h1')),url)
 assert(await p.evaluate(()=>[...document.querySelectorAll('a')].every(a=>a.origin!==location.origin || a.pathname!==location.pathname || !a.hash || document.getElementById(a.hash.slice(1)))),url)
 if(['/privacy-policy','/terms-and-conditions'].includes(url)){
@@ -87,10 +88,11 @@ if([375,1440].includes(width)){
     await p.waitForURL(link)
     await p.reload()
     assert.equal(await p.innerText('h1'),title)
-    assert.equal(await p.locator('.story img').count(),3)
-    assert.equal(await p.locator('.storyText > div:not(#checklist) > p').count(),6)
+    assert.equal(await p.locator('.story img').count(),5)
+    assert.equal(await p.locator('.storyText > div:not(#checklist) > p').count(),10)
     assert.equal(await p.locator('.related .postCard').count(),2)
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    for(const photo of await p.locator('.story img').all())await photo.scrollIntoViewIfNeeded()
     await p.locator('.contents a').last().click()
     await p.waitForFunction(()=>[...document.querySelectorAll('.story img')].every(img=>img.naturalWidth>0))
     await p.locator('.storyText a').click()
@@ -102,11 +104,12 @@ if(!url.startsWith('/blogs/') && !['/sitemap','/getting-started','/blogs','/help
 assert.equal(await p.locator('section.soft').count(),1)
 }
 if(url==='/gallery'){
-assert.equal(await p.locator('.gallery').count(),12)
+assert.equal(await p.locator('.gallery').count(),18)
 await p.locator('.gallery').first().click()
 await p.waitForSelector('dialog[open]')
+assert((await p.innerText('.observation')).length>80)
 await p.keyboard.press('ArrowRight')
-assert.match(await p.innerText('.photoControls'),/2 \/ 12/)
+assert.match(await p.innerText('.photoControls'),/2 \/ 18/)
 await p.keyboard.press('Escape')
 }
 if(url.endsWith('calculator')){

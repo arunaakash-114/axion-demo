@@ -1,4 +1,5 @@
-﻿import { Link } from './navigation'
+import FurtherReading from './FurtherReading'
+import { Link } from './navigation'
 import { sitePath } from './sitePaths'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsConditions from './pages/TermsConditions'
@@ -93,7 +94,7 @@ export default function App(){
         </div>)}
       </nav>
     </div></header>
-    <main id="main" tabIndex={-1} className={"page-"+(path.slice(1).split("/").pop() || "home")}>{CurrentPage?<CurrentPage post={route}/>:<SiteMap missing/>}<Guide page={route?.title}/>{CurrentPage===Home && <ProjectInvite/>}</main>
+    <main id="main" tabIndex={-1} className={"page-"+(path.slice(1).split("/").pop() || "home")}>{CurrentPage?<CurrentPage post={route}/>:<SiteMap missing/>}<FurtherReading page={route?.title}/><Guide page={route?.title}/>{CurrentPage===Home && <ProjectInvite/>}</main>
     <Footer/>
   </>
 }
