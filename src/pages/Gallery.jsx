@@ -1,3 +1,5 @@
+import { siteHref } from '../sitePaths'
+import './gallery.css'
 import { Link } from '../navigation'
 import {useRef,useState} from 'react'
 import { Page, Photo } from '../Layout'
@@ -11,10 +13,40 @@ const items=[
   [3846554,'Programming workspace','A laptop at a workshop bench. A program handoff record connects the approved revision to the work order and destination machine.','program-transfer'],
   [257700,'Plant infrastructure','A view of industrial towers and pipework. Define which shared equipment a meter covers before comparing energy use across departments.','energy-monitoring']
 ]
+const clips = [
+  [855255, '3D printing', 'Watch the print head move across the build plate during an additive manufacturing cycle.'],
+  [8084614, 'Programmable robotics', 'See how a small humanoid robot coordinates its joints through a sequence of movements.']
+]
+
+function VideoGallery(){
+  const autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  return <section className="videoGallery" aria-labelledby="video-heading">
+    <small>Video gallery</small>
+    <h2 id="video-heading">Technology in motion</h2>
+    <div className="row g-4">
+      {clips.map(([id,title,description])=>{
+        const url='https://videos.pexels.com/video-files/'+id+'/'+id+'-hd_1280_720_25fps.mp4'
+        return <figure key={id} className="col-md-6 mb-0">
+          <video controls autoPlay={autoplay} loop muted playsInline preload="metadata" aria-label={title}>
+            <source src={url} type="video/mp4"/>
+            <source src={siteHref('/videos/'+id+'.mp4')} type="video/mp4"/>
+            <a href={url}>Watch {title}</a>
+          </video>
+          <figcaption>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </figcaption>
+        </figure>
+      })}
+    </div>
+  </section>
+}
+
 export default function Gallery(){
   const dialog=useRef(null)
   const [selected,setSelected]=useState(items[0])
   return <Page title="Gallery" intro="Explore industrial workspaces, equipment and teams.">
+    <VideoGallery/>
     <small>Industrial photography</small><h2>From the workstation to the plant</h2>
     <p>Select a photo to enlarge it and explore a related solution. These stock photos illustrate common industrial settings.</p>
     <div className="row g-4">{items.map(item=>

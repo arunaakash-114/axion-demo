@@ -1,0 +1,14 @@
+﻿.videoGallery {
+  padding: 0 0 clamp(36px, 4vw, 68px);
+  margin-bottom: clamp(36px, 4vw, 68px);
+  border-bottom: 1px solid var(--line);
+}
+.videoGallery video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--ink);
+  border-radius: clamp(14px, 2vw, 24px);
+}
+.videoGallery figcaption {margin-top: 18px}
+.videoGallery p {margin: 0; font-size: 16px}
