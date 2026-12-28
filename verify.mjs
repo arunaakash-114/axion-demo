@@ -27,8 +27,8 @@ if(['/privacy-policy','/terms-and-conditions'].includes(url)){
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   continue
 }
-await p.waitForFunction(()=>document.querySelector('img').naturalWidth>0)
-assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && document.querySelector('img').naturalWidth>0),url+' '+width)
+if(!url.endsWith('calculator')) await p.waitForFunction(()=>document.querySelector('img').naturalWidth>0)
+assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),url+' '+width)
 if(url==='/'){
 if(width===375 || width===1440){
 await p.waitForTimeout(1300)
@@ -111,9 +111,13 @@ await p.keyboard.press('Escape')
 }
 if(url.endsWith('calculator')){
 await p.locator('input').first().fill('5')
-assert.match(await p.innerText('h2'),/20.0%/)
-await p.click('main button.primary')
-assert.match(await p.innerText('h2'),/140.0%/)
+assert.match(await p.innerText('.roiValue'),/20.0%/)
+await p.locator('#estimate-0').fill('0')
+assert.equal(await p.innerText('.roiValue'),'-100.0%')
+await p.locator('#estimate-2').fill('0')
+assert.equal(await p.innerText('.roiValue'),'—')
+await p.click('.resetEstimate')
+assert.match(await p.innerText('.roiValue'),/140.0%/)
 }
 }
 console.log(width,'passed')

@@ -4,7 +4,7 @@ import {routes} from './src/routes.js'
 
 process.env.VITE_SITE_PATH = '/axion-demo/'
 await build({base: process.env.VITE_SITE_PATH})
-for (const {url:path} of routes) {
+for (const {url:path} of [...routes, {url:'/roi-calculator'}]) {
   if (path === '/') continue
   await mkdir('dist' + path, {recursive:true})
   await copyFile('dist/index.html', 'dist' + path + '/index.html')

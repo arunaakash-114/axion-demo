@@ -41,7 +41,7 @@ const pages = {
   '/solutions/mobile-applications':MobileApplications,
   '/solutions/roi-calculator':ROICalculator
 }
-const path = sitePath
+const path = sitePath === '/roi-calculator' ? '/solutions/roi-calculator' : sitePath
 const route = routes.find(item=>item.url===path)
 const CurrentPage = route?.sections ? BlogArticle : pages[path]
 document.title = (route?.title ?? 'Page missing') + ' | Axion'
