@@ -1,19 +1,46 @@
 ﻿/* Native cursors track the OS hotspot without a delayed JS follower. */
 @media (hover:hover) and (pointer:fine) and (forced-colors:none) {
-  body {cursor:url('./pointer.svg') 2 2, auto}
+  html,body {cursor:url('./pointer.svg') 24 24, auto}
   body :is(a[href],button:enabled,summary,.pilotTask,.topicOptions input) {
-    cursor:url('./action.svg') 14 14, pointer;
+    cursor:url('./action.svg') 24 24, pointer;
   }
   body :is(input:not([type=radio],[type=checkbox],[type=range]),textarea,[contenteditable]) {cursor:text}
   body :is(video,iframe,select) {cursor:auto}
   body .roiField input[type=range] {cursor:grab}
   body .roiField input[type=range]:active {cursor:grabbing}
-  body button.gallery {cursor:zoom-in}
+  body button.gallery,body .solutionLine button[aria-expanded=true] {cursor:url('./action.svg') 24 24, pointer}
 }
-.clickRing {
-  pointer-events:none;position:fixed;z-index:99;display:none;
-  width:34px;height:34px;border-radius:50%;
-  border:2px solid #94d544;box-shadow:0 0 0 1px #0d161749;
+.pointerWave {
+  position:fixed;
+  z-index:9999;
+  pointer-events:none;
+  display:none;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid #91ecff;
+  box-shadow:0 0 0 1px #14526a66, 0 0 7px #38d8ff42;
+  --spread:2.1;
+  --strength:.58;
+}
+.pointerWave.drag {--spread:2.65;--strength:.82}
+.pointerWave.burst {--spread:3.45;--strength:1}
+.pointerWave:is(.drag,.burst)::after {
+  content:"";
+  position:absolute;
+  inset:5px;
+  border-radius:inherit;
+  border:inherit;
+  box-shadow:inherit;
+}
+@keyframes waterRing {
+  from {transform:translate(-50%,-50%) scale(.82);opacity:var(--strength)}
+  to {transform:translate(-50%,-50%) scale(var(--spread));opacity:0}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) and (forced-colors:none) {
+  .pointerWave {display:block;animation:waterRing .58s ease-out both}
+  .pointerWave.drag {animation-duration:.67s}
+  .pointerWave.burst {animation-duration:.8s}
 }
 .signal {
   position:absolute;left:6%;bottom:9%;display:flex;align-items:center;gap:16px;
@@ -32,7 +59,6 @@
   color:var(--green);background:var(--fog);
   box-shadow:inset 3px 0 #83bd32;padding-left:12px;
 }
-@keyframes rippleOut {from{transform:translate(-50%,-50%) scale(.48);opacity:.8}to{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
 @keyframes glideIn {from {translate:var(--from, -18px) 0;opacity:0}}
 @keyframes liftIn {from {translate:0 12px;opacity:0}}
 @keyframes unfold {from {scale:.94;opacity:.2}}
@@ -49,7 +75,6 @@
 @keyframes softFade {from{opacity:0}}
 @media screen and (prefers-reduced-motion:no-preference) {
   :root {--ease-out:cubic-bezier(.2,.78,.22,1)}
-  .clickRing {display:block;animation:rippleOut .35s ease-out both}
   header nav>div:not(:last-child)>a {position:relative}
   header nav>div:not(:last-child)>a:after {
     content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;

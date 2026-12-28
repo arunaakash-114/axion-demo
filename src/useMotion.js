@@ -1,4 +1,5 @@
-﻿import {useEffect, useSyncExternalStore} from 'react'
+import {pointerWaves} from './pointerWaves'
+import {useEffect, useSyncExternalStore} from 'react'
 
 const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
 function subscribe(listener){
@@ -66,18 +67,6 @@ export function useMotion(){
   },[reduced])
 
   useEffect(()=>{
-    if(reduced || !matchMedia('(hover:hover) and (pointer:fine)').matches) return
-    function clickRing(event){
-      if(event.pointerType!=='mouse'||event.button!==0||!event.target.closest('button,a,summary')) return
-      const ring=document.createElement('span')
-      ring.className='clickRing'
-      ring.setAttribute('aria-hidden','true')
-      ring.style.left=event.clientX+'px'
-      ring.style.top=event.clientY+'px'
-      document.body.append(ring)
-      setTimeout(()=>ring.remove(),400)
-    }
-    document.addEventListener('pointerdown',clickRing)
-    return ()=>document.removeEventListener('pointerdown',clickRing)
+    if(!reduced) return pointerWaves()
   },[reduced])
 }
