@@ -16,6 +16,14 @@ export default function ROICalculator(){
       {[['Annual value recovered',format(savings)],['First-year net benefit',format(savings-cost)],['Hours needed per month to break even',rate?format(cost/(12*rate)):'No return at this rate']].map(([label,value])=>
         <div className="col-lg-4" key={label}><div className="panel h-100 text-break"><h3 className="fs-5">{label}</h3><strong className="fs-3">{value}</strong></div></div>)}
     </div>}
+    {valid && <div className="roiCompare">
+      <h3>Annual value compared with cost</h3>
+      {[[savings,'Recovered value'],[cost,'First-year cost']].map(([amount,label])=>
+        <div key={label}>{label} · {format(amount)}
+          <div className="pilotMeter"><div style={{width:amount/Math.max(cost,savings)*100+'%'}}/></div>
+        </div>)}
+      <p>{savings>=cost?'The estimated value covers the first-year cost.':'Try a lower cost or check how many hours you could realistically recover.'}</p>
+    </div>}
     <small>Calculation guide</small><h2>How to choose your inputs</h2>
     <p><strong>Recovered hours.</strong> Start with recorded downtime for a typical month. Include only the portion you expect to eliminate and can use for productive work.</p>
     <p><strong>Hourly value.</strong> Estimate what an extra hour contributes after additional material and operating costs. Avoid counting the same benefit twice.</p>

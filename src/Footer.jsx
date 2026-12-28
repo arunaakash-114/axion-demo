@@ -24,6 +24,8 @@ export default function Footer(){
           <Link href="/solutions">All Solutions</Link>
           <Link href="/gallery">Gallery</Link>
           <Link href="/blogs">Blogs</Link>
+          <Link href="/getting-started">Getting Started</Link>
+          <Link href="/sitemap">Site Map</Link>
           <Link href="/help-center">Help Center</Link>
         </div>
         <div>

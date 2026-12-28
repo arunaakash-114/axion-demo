@@ -23,16 +23,18 @@ function Readout({uptime}){
 
 export default function Home(){
   const [current,setCurrent]=useState(0)
+  const [paused,setPaused]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches)
   useEffect(() => {
+    if(paused) return
     const timer = setTimeout(() => setCurrent((current + 1) % slides.length), 5000)
     return () => clearTimeout(timer)
-  }, [current])
+  }, [current,paused])
   const [id,headline,accent,text,cta,href,uptime]=slides[current]
   return <>
     <div className="hero">
       <Photo id={id} key={id} fetchPriority="high"/>
       <div className="wrap">
-        <div aria-live="polite" className="slide" key={current}>
+        <div aria-live="off" className="slide" key={current}>
           <small>Industrial IoT solutions</small>
           <h1>{headline}<br/><em>{accent}</em></h1>
           <p>{text}</p>
@@ -48,6 +50,9 @@ export default function Home(){
           <span className="ms-3">0{current+1}</span>
           <div className="ticks">{slides.map(([key],i)=><button key={key} aria-label={'Show slide '+(i+1)} aria-pressed={i===current} onClick={()=>setCurrent(i)}/>)}</div>
           <span>03</span>
+          <button className="playControl" aria-label={paused?'Play slides':'Pause slides'} onClick={()=>setPaused(!paused)}>
+            <i className={paused?'bi bi-play-fill':'bi bi-pause-fill'}/>
+          </button>
         </div>
       </div>
     </div>

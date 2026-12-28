@@ -4,6 +4,10 @@ import { Link } from '../navigation'
 import {useRef,useState} from 'react'
 import { Page, Photo } from '../Layout'
 const items=[
+  [3862132,'Control room','Operators compare alerts across machines. The time of the last reading helps distinguish a quiet line from a missing update.','smart-operator-dashboard'],
+  [2569839,'Shared equipment','Energy readings may include pumps and other shared loads. Record which equipment a meter covers before comparing jobs.','energy-monitoring'],
+  [3862135,'Planning review','A drawing review is a useful point to confirm that the work order and machine program use the same revision.','program-transfer'],
+  [2760241,'Component inspection','Link the latest inspection to a machine ID and meter reading so the next service can be scheduled.','maintenance-monitoring'],
   [1108101,'Machine operation','An operator works at a machine station. A useful shift record pairs the active job with the last accepted part count.','smart-operator-dashboard'],
   [256297,'Production floor','A wide view of the production area. Compare output by work center to locate the stage where unfinished work builds up.','production-monitoring'],
   [2760243,'Equipment inspection','A technician checks a large assembly. Service notes can link inspection findings to running hours and the next scheduled review.','maintenance-monitoring'],
@@ -45,6 +49,9 @@ function VideoGallery(){
 export default function Gallery(){
   const dialog=useRef(null)
   const [selected,setSelected]=useState(items[0])
+  function move(step){
+    setSelected(item=>items[(items.indexOf(item)+step+items.length)%items.length])
+  }
   return <Page title="Gallery" intro="Explore industrial workspaces, equipment and teams.">
     <VideoGallery/>
     <small>Industrial photography</small><h2>From the workstation to the plant</h2>
@@ -56,8 +63,12 @@ export default function Gallery(){
         </button>
         <p className="mt-2 fs-6">{item[2]}</p>
       </div>)}</div>
-    <dialog ref={dialog} aria-label={selected[1]} className="gallery-view"><button className="float-end" onClick={()=>dialog.current.close()}>Close ×</button>
-      <Photo id={selected[0]} alt={selected[1]}/><h3 className="mt-3">{selected[1]}</h3><p>{selected[2]}</p>
+    <dialog onKeyDown={event=>{
+      if(event.key==='ArrowLeft') move(-1)
+      if(event.key==='ArrowRight') move(1)
+    }} ref={dialog} aria-label={selected[1]} className="gallery-view"><button className="float-end" onClick={()=>dialog.current.close()}>Close ×</button>
+      <div className="photoControls"><button onClick={()=>move(-1)} aria-label="Previous photo">←</button><span aria-live="polite">{items.indexOf(selected)+1} / {items.length}</span><button onClick={()=>move(1)} aria-label="Next photo">→</button></div>
+      <Photo key={selected[0]} id={selected[0]} alt={selected[1]}/><h3 className="mt-3">{selected[1]}</h3><p>{selected[2]}</p>
       <Link href={"/solutions/"+selected[3]}>Explore related solution →</Link></dialog>
   </Page>
 }

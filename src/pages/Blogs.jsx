@@ -1,3 +1,4 @@
+import {useState} from 'react'
 import { Link } from '../navigation'
 import { Page, Photo } from '../Layout'
 import { posts } from '../posts'
@@ -34,14 +35,19 @@ function PostCards({items}){
 }
 
 export default function Blogs(){
+  const [query,setQuery]=useState('')
+  const filtered=posts.filter(post=>[post.title,post.intro,post.category,...post.sections.flat()].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
   return <Page title="Blogs" intro="Practical guides, worked examples and checklists for manufacturing teams.">
-    <PostCards items={posts}/>
+    <label className="mb-4">Search articles<input type="search" placeholder="Try maintenance or inspection" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+    {!filtered.length && <p role="status">No articles found. <button onClick={()=>setQuery("")}>Clear search</button></p>}
+    <PostCards items={filtered}/>
     <Link className="more mt-5" href="/help-center">Explore the Help Center →</Link>
   </Page>
 }
 
 export function BlogArticle({post}){
   const {title,category,photos,intro,sections,checklist}=post
+  const [checked,setChecked]=useState([])
   const related=post.related.map(index=>posts[index])
   return <>
     <article className="story wrap">
@@ -66,7 +72,11 @@ export function BlogArticle({post}){
           </div>)}
           <div id="checklist" className="panel">
             <h2>Shift checklist</h2>
-            <ul>{checklist.map(item=><li key={item}><i className="bi bi-check-circle"/>{item}</li>)}</ul>
+            <p aria-live="polite">{checked.length} of {checklist.length} complete for this visit</p>
+            {checklist.map(item=><label className="pilotTask" key={item}>
+              <input type="checkbox" checked={checked.includes(item)} onChange={e=>setChecked(e.target.checked?[...checked,item]:checked.filter(value=>value!==item))}/>
+              {item}
+            </label>)}
           </div>
           <Link className="more mt-4" href="/blogs">← Back to all blogs</Link>
         </div>

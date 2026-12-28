@@ -13,7 +13,10 @@ import Solutions from './pages/Solutions'
 import HelpCenter from './pages/HelpCenter'
 import Gallery from './pages/Gallery'
 import Blogs, { BlogArticle } from './pages/Blogs'
-import { posts } from './posts'
+import {menu,routes} from './routes'
+import SiteMap from './pages/SiteMap'
+import GettingStarted from './pages/GettingStarted'
+import './experience.css'
 import ContactUs from './pages/ContactUs'
 import MaintenanceMonitoring from './pages/MaintenanceMonitoring'
 import ProductionMonitoring from './pages/ProductionMonitoring'
@@ -24,15 +27,24 @@ import SmartOperatorDashboard from './pages/SmartOperatorDashboard'
 import MobileApplications from './pages/MobileApplications'
 import ROICalculator from './pages/ROICalculator'
 
-const menu = ["Home","About Us","Solutions","Help Center","Gallery","Blogs","Contact Us"].map((title,i)=>({
-  title, url: i ? '/' + title.toLowerCase().replaceAll(' ','-') : '/'
-}))
-const components = [Home, AboutUs, Solutions, HelpCenter, Gallery, Blogs, ContactUs, MaintenanceMonitoring, ProductionMonitoring, ProgramTransfer, EnergyMonitoring, Downtime, SmartOperatorDashboard, MobileApplications, ROICalculator, PrivacyPolicy, TermsConditions]
-const routes = [...menu,...solutions,{title:"Privacy Policy",url:"/privacy-policy"},{title:"Terms & Conditions",url:"/terms-and-conditions"},...posts]
-const path = sitePath || '/'
-const index = routes.findIndex(item=>item.url===path)
-const CurrentPage = index>=components.length ? BlogArticle : components[index]
-document.title = (routes[index]?.title ?? 'Page missing') + ' | Axion'
+const pages = {
+  '/':Home, '/about-us':AboutUs, '/solutions':Solutions, '/help-center':HelpCenter,
+  '/gallery':Gallery, '/blogs':Blogs, '/contact-us':ContactUs,
+  '/getting-started':GettingStarted, '/sitemap':SiteMap,
+  '/privacy-policy':PrivacyPolicy, '/terms-and-conditions':TermsConditions,
+  '/solutions/maintenance-monitoring':MaintenanceMonitoring,
+  '/solutions/production-monitoring':ProductionMonitoring,
+  '/solutions/program-transfer':ProgramTransfer,
+  '/solutions/energy-monitoring':EnergyMonitoring,
+  '/solutions/downtime':Downtime,
+  '/solutions/smart-operator-dashboard':SmartOperatorDashboard,
+  '/solutions/mobile-applications':MobileApplications,
+  '/solutions/roi-calculator':ROICalculator
+}
+const path = sitePath
+const route = routes.find(item=>item.url===path)
+const CurrentPage = route?.sections ? BlogArticle : pages[path]
+document.title = (route?.title ?? 'Page missing') + ' | Axion'
 
 export default function App(){
   const [open,setOpen] = useState(false)
@@ -46,7 +58,7 @@ export default function App(){
         observer.unobserve(entry.target)
       }
     },{rootMargin:"0px 0px 40px"})
-    document.querySelectorAll("section > .row,.sceneGrid,.projectInvite,section.soft .wrap,article,.gallery,.showcase,.content .panel").forEach(element=>{
+    document.querySelectorAll("section > .row,.sceneGrid,.projectInvite,section.soft .wrap,.postCard,.storyText img,.legalItem,.featureImage,.videoGallery figure,.gallery,.showcase,.content .panel").forEach(element=>{
       element.classList.add("reveal")
       observer.observe(element)
     })
@@ -67,12 +79,13 @@ export default function App(){
     }
   },[])
   return <>
+    <a className="skipPage" href="#main">Skip to content</a>
     <header><div className="bar">
       <Link href="/" className="logo"><i/>Axion</Link>
-      <button className="toggle" aria-expanded={mobile} onClick={()=>setMobile(!mobile)}>{mobile?"Close Ã—":"Menu â˜°"}</button>
+      <button className="toggle" aria-expanded={mobile} onClick={()=>setMobile(!mobile)}>{mobile?"Close ×":"Menu ☰"}</button>
       <nav className={mobile?'visible':''}>
         {menu.map(({title,url})=><div key={url} className={path===url || path.startsWith(url+'/')?'active':''}>
-          <Link href={url}>{title}{url==="/contact-us" && <i className="bi bi-arrow-up-right ms-2"/>}</Link>
+          <Link href={url} aria-current={path===url?"page":undefined}>{title}{url==="/contact-us" && <i className="bi bi-arrow-up-right ms-2"/>}</Link>
           {url==='/solutions' && <>
             <button aria-label="Toggle solutions" aria-expanded={open} onClick={()=>setOpen(!open)}><i className="bi bi-chevron-down"/></button>
             {open && <aside>{solutions.map(s=><Link key={s.url} href={s.url}>{s.title}</Link>)}</aside>}
@@ -80,7 +93,7 @@ export default function App(){
         </div>)}
       </nav>
     </div></header>
-    <main className={"page-"+(path.slice(1).split("/").pop() || "home")}>{CurrentPage?<CurrentPage post={routes[index]}/>:<section><h1>Page missing</h1><Link href="/">Return home</Link></section>}<Guide page={routes[index]?.title}/>{CurrentPage===Home && <ProjectInvite/>}</main>
+    <main id="main" tabIndex={-1} className={"page-"+(path.slice(1).split("/").pop() || "home")}>{CurrentPage?<CurrentPage post={route}/>:<SiteMap missing/>}<Guide page={route?.title}/>{CurrentPage===Home && <ProjectInvite/>}</main>
     <Footer/>
   </>
 }

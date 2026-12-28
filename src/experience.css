@@ -1,0 +1,99 @@
+﻿.skipPage {
+  position:fixed;
+  top:10px;
+  left:16px;
+  padding:10px 18px;
+  transform:translateY(-150%);
+  background:var(--lime);
+  border-radius:12px;
+  z-index:20;
+}
+.skipPage:focus {transform:none}
+#main {scroll-margin-top:90px}
+#main:focus {outline:none}
+:focus-visible {outline:3px solid #57871a;outline-offset:4px}
+.featureImage {
+  display:block;
+  width:100%;
+  aspect-ratio:1.55;
+  object-fit:cover;
+  border-radius:22px;
+}
+.guidePhoto .featureImage {aspect-ratio:2.15;margin-bottom:24px}
+.guidePhoto a {display:inline-block;margin-top:16px;color:var(--green)}
+.directoryLink {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 8px;
+  border-top:1px solid var(--line);
+  gap:12px;
+}
+.directoryLink:hover {background:var(--fog)}
+.pilotTask {
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  cursor:pointer;
+  padding:16px 0;
+  border-top:1px solid var(--line);
+  margin-bottom:0;
+}
+.pilotTask input {
+  width:21px;
+  height:21px;
+  margin:2px 0 0;
+  flex:none;
+  accent-color:var(--green);
+}
+.pilotTask span span {
+  display:block;
+  color:#536059;
+  font-size:15px;
+  font-weight:420;
+  margin-top:4px;
+}
+.pilotTask:has(:checked) {color:var(--green)}
+.pilotMeter {background:#dce4da;border-radius:20px;margin:12px 0;overflow:hidden}
+.pilotMeter div {background:#518717;height:10px;border-radius:20px}
+.roiCompare {background:var(--fog);border-radius:20px;padding:clamp(18px,3vw,36px);margin-bottom:48px;overflow-wrap:anywhere}
+.roiCompare h3 {margin-bottom:26px}
+.roiCompare>div:last-of-type .pilotMeter div {background:var(--ink)}
+.roiCompare p {margin:24px 0 0}
+.photoControls {display:flex;align-items:center;gap:12px}
+.photoControls button,.gallery-view button.float-end {height:42px;padding:0 13px;border-radius:24px;background:var(--fog)}
+.photoControls button:hover {background:var(--lime)}
+.controls .playControl {margin-left:8px}
+.storyText img {display:block}
+@media(max-width:440px){
+  .controls {gap:6px}
+  .controls .ms-3 {margin-left:4px!important}
+  .controls .playControl {margin-left:0}
+  .controls .ticks button {width:clamp(14px,5vw,22px)}
+  .controls>button {flex-shrink:0;width:38px;height:38px}
+  .guidePhoto .featureImage {aspect-ratio:1.45}
+  .photoControls {gap:5px;font-size:14px}
+  .gallery-view button.float-end {font-size:14px}
+}
+@keyframes photoReveal {
+  from {clip-path:inset(0 0 10% 0 round 22px);opacity:.5}
+  to {clip-path:inset(0 round 22px);opacity:1}
+}
+@keyframes readProgress {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+  .featureImage.entered,.storyText img.entered,.gallery-view[open] img {animation:photoReveal .62s ease-out}
+  .pilotMeter div {transition:width .48s ease}
+  .pilotTask {transition:color .3s}
+  .pilotTask:has(:checked) input {animation:focusIn .25s ease-out}
+  .directoryLink:hover {transform:translateX(3px)}
+  .guidePhoto a:hover {transform:translateX(4px)}
+  .legal h1,.solutionIntro h1,.storyTitle {animation:rise .55s ease-out}
+  @supports (animation-timeline:scroll()){
+    header:after {
+      content:"";position:absolute;bottom:0;left:0;right:0;
+      height:3px;background:#83bd32;transform-origin:left;
+      animation:readProgress linear both;
+      animation-timeline:scroll(root);
+    }
+  }
+}

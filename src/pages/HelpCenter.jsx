@@ -24,6 +24,7 @@ export default function HelpCenter(){
   const [query,setQuery]=useState('')
   const matches=groups.map(([heading,items])=>[heading,items.filter(pair=>pair.join(' ').toLowerCase().includes(query.trim().toLowerCase()))]).filter(([,items])=>items.length)
   return <Page title="Help Center" intro="Find answers about setup, shift reports and missing readings.">
+    <div className="mb-4"><Link className="more" href="/getting-started">Start a pilot checklist →</Link></div>
     <label>Search the help center<input type="search" placeholder="Try downtime or part count" value={query} onChange={e=>setQuery(e.target.value)}/></label>
     {!matches.length && <p role="status">No answers found. Try a shorter term or contact the team.</p>}
     {matches.map(([heading,items])=><div key={heading} className="mt-5">
