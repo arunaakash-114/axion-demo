@@ -1,15 +1,35 @@
 ﻿/* Native cursors track the OS hotspot without a delayed JS follower. */
 @media (hover:hover) and (pointer:fine) and (forced-colors:none) {
   html,body {cursor:url('./pointer.svg') 24 24, auto}
-  body :is(a[href],button:enabled,summary,.pilotTask,.topicOptions input) {
-    cursor:url('./action.svg') 24 24, pointer;
-  }
+  body a[href] {cursor:url('./action.svg') 2 2, pointer}
+  body :is(button:enabled,summary,.pilotTask,.topicOptions input,a[href^="#"]) {cursor:pointer}
   body :is(input:not([type=radio],[type=checkbox],[type=range]),textarea,[contenteditable]) {cursor:text}
   body :is(video,iframe,select) {cursor:auto}
   body .roiField input[type=range] {cursor:grab}
   body .roiField input[type=range]:active {cursor:grabbing}
-  body button.gallery,body .solutionLine button[aria-expanded=true] {cursor:url('./action.svg') 24 24, pointer}
+  body button.gallery {cursor:zoom-in}
+  body .solutionLine button[aria-expanded=true] {cursor:default}
 }
+header nav>div:not(:last-child)>a:is(:hover,:focus-visible) {
+  color:#355f0f;
+  background:#e8facd;
+  box-shadow:0 0 0 6px #e8facd;
+  border-radius:5px;
+}
+header aside a:is(:hover,:focus-visible) {
+  background:#e8facd;
+  color:#233a10;
+}
+footer a:not(.logo,.primary):is(:hover,:focus-visible),
+main p a:is(:hover,:focus-visible) {
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+body a[href]:focus-visible {
+  outline:3px solid #51820e;
+  outline-offset:5px;
+}
+:is(footer,.hero,.banner,.contactLead) a[href]:focus-visible {outline-color:var(--lime)}
 .pointerWave {
   position:fixed;
   z-index:9999;
@@ -18,8 +38,8 @@
   width:34px;
   height:34px;
   border-radius:50%;
-  border:1px solid #91ecff;
-  box-shadow:0 0 0 1px #14526a66, 0 0 7px #38d8ff42;
+  border:1px solid #c0f860;
+  box-shadow:0 0 0 1px #243d1266, 0 0 7px #a8ee4742;
   --spread:2.1;
   --strength:.58;
 }
