@@ -1,7 +1,36 @@
-﻿// The native SVG remains at the exact click point. Only the water rings are animated.
+﻿// Keep the native hotspot visible while the decorative rings follow it.
 export function pointerWaves(){
   const mouse=matchMedia('(hover:hover) and (pointer:fine) and (forced-colors:none)')
   const waves=new Set()
+  const orbit=document.createElement('span')
+  orbit.className='hoverOrbit'
+  orbit.setAttribute('aria-hidden','true')
+  let hovered
+  function leave(){
+    hovered?.removeAttribute('data-orbit')
+    hovered=null
+    orbit.remove()
+  }
+  function exitControl(event){
+    if(hovered && !hovered.contains(event.relatedTarget)) leave()
+  }
+  function track(event){
+    if(event.pointerType!=='mouse'||!mouse.matches) return
+    const control=event.target.closest('a[href],button:enabled:not([aria-disabled="true"]),summary,.pilotTask,.topicOptions input')
+    if(!control){
+      if(hovered) leave()
+      return
+    }
+    if(control!==hovered){
+      leave()
+      hovered=control
+      control.setAttribute('data-orbit','')
+      const layer=control.closest('dialog[open]') || document.body
+      layer.append(orbit)
+    }
+    orbit.style.left=event.clientX+'px'
+    orbit.style.top=event.clientY+'px'
+  }
   let previous
 
   function emit(event, pressed=false){
@@ -32,18 +61,25 @@ export function pointerWaves(){
       waves.delete(oldest)
     }
   }
-  function move(event){emit(event)}
+  function move(event){track(event);emit(event)}
   function down(event){if(event.button===0) emit(event,true)}
   function clear(){
+    leave()
     previous=undefined
     for(const ring of waves) ring.remove()
     waves.clear()
   }
+  document.addEventListener('pointerover',track,{passive:true})
+  document.addEventListener('pointerout',exitControl)
+  document.addEventListener('pointercancel',clear)
   document.addEventListener('pointermove',move,{passive:true})
   document.addEventListener('pointerdown',down,{passive:true})
   window.addEventListener('blur',clear)
   mouse.addEventListener('change',clear)
   return ()=>{
+    document.removeEventListener('pointerover',track)
+    document.removeEventListener('pointerout',exitControl)
+    document.removeEventListener('pointercancel',clear)
     document.removeEventListener('pointermove',move)
     document.removeEventListener('pointerdown',down)
     window.removeEventListener('blur',clear)
