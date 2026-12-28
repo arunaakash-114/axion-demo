@@ -1,16 +1,16 @@
-# React + Vite
+﻿# axion-demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Axion is a responsive manufacturing website built with React, Vite and Bootstrap.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Run `npm ci` and then `npm run dev`. Open the local URL printed by Vite.
 
-## React Compiler
+## Checks and deployment
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Run `npm run lint` to check the source.
+- Run `npm run build` to generate the production site in `dist`.
+- Run `npm run preview` to preview the build locally.
+- Configure your host to serve `index.html` for application routes.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The contact form opens an email draft. Update the placeholder email in `src/contact.js` before launch.
