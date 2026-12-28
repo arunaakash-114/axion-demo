@@ -1,9 +1,4 @@
 ﻿#map,#enquiry{scroll-margin-top:98px}
-#enquiry .form-select{padding:14px 36px 14px 16px;border-radius:12px;border-color:#bbc5bb}
-.contactLinks{display:grid;gap:12px}
-.contactLinks a{display:flex;align-items:center;gap:14px;width:fit-content;overflow-wrap:anywhere}
-.contactLinks i{background:var(--fog);border-radius:14px;padding:10px 15px;font-size:19px}
-.contactLinks a:hover i{background:var(--lime)}
 .contactMap{
   display:grid;
   grid-template-columns:2fr 3fr;
@@ -44,3 +39,122 @@
   .contactMap iframe{height:300px}
 }
 
+.contactHero {
+  margin:0 var(--edge);
+  border-radius:30px;
+  display:grid;
+  grid-template-columns: 46fr 54fr;
+  background:#f4f6f2;
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+.contactLead {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:70px;
+  background:var(--ink);
+  color:white;
+  padding:clamp(28px,4.4vw,78px);
+}
+.contactLead>img,.contactLead:after {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:45% center;
+  z-index:-2;
+}
+.contactLead:after {
+  content:"";
+  background:linear-gradient(155deg,#06100efc 2%,#06100edb 32%,#06100e40 74%),linear-gradient(0deg,#06100efa,#06100e00 55%);
+  z-index:-1;
+}
+.contactLead small {color:white}
+.contactLead small:before {background:var(--lime)}
+.contactLead h1 {font-size:clamp(40px,4.4vw,78px);max-width:15ch}
+.contactLead h1 em {display:block}
+.contactLead p {max-width:42ch;color:#f2f5f1;margin:0}
+.contactLinks {display:grid;gap:14px}
+.contactLinks a {display:flex;align-items:center;gap:12px;width:fit-content;font-size:15px;overflow-wrap:anywhere}
+.contactLinks a:hover {color:var(--lime)}
+.contactLinks i:first-child {flex:none;display:grid;place-items:center;background:#ffffff18;border:1px solid #ffffff50;border-radius:50%;width:42px;height:42px;color:var(--lime);font-size:18px}
+.contactLinks a:hover i:first-child {background:var(--lime);color:var(--ink)}
+#enquiry {padding:clamp(28px,3.6vw,70px);width:100%;max-width:800px;justify-self:center;min-width:0}
+#enquiry h2 {font-size:clamp(30px,2.65vw,48px)}
+#enquiry label,#enquiry legend {font-size:14px;font-weight:600}
+#enquiry input:not([type=radio]),#enquiry textarea {padding:12px 14px;font-size:16px;border-color:#d3dbd2;font-weight:400}
+#enquiry input:focus,#enquiry textarea:focus {border-color:#6b952a}
+.topicOptions {display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.topicOptions label {position:relative;margin:0}
+.topicOptions input {position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.topicOptions span {display:flex;align-items:center;gap:7px;padding:9px 13px;border-radius:32px;font-size:13px;background:white;border:1px solid var(--line)}
+.topicOptions input:hover+span {border-color:#71944a}
+.topicOptions input:checked+span {background:var(--ink);color:white}
+.topicOptions input:checked+span i {color:var(--lime)}
+.topicOptions input:focus-visible+span {outline:3px solid #84b836;outline-offset:2px}
+.messageCount {float:right;color:#58635c;font-weight:450;font-size:12px}
+#enquiry .primary {background:var(--ink);color:white}
+#enquiry .primary i {color:var(--lime)}
+#enquiry .primary:hover {background:var(--lime);color:var(--ink)}
+#enquiry .primary:hover i {color:var(--ink)}
+#enquiry p {font-size:13px}
+.draftHint {text-align:center;margin:13px 0 0}
+.fieldHint {margin:-5px 0 16px}
+.draftBackup {font-size:14px;margin-top:16px;overflow-wrap:anywhere}
+.copyTools {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 20px;font-size:14px}
+.copyTools button {color:var(--green)}
+.copyTools textarea {width:100%;padding:8px;color:var(--ink);height:110px}
+.mapText .copyTools button {color:var(--lime)}
+.mapText address {font-size:18px;margin-bottom:8px}
+.mapText p {font-size:16px}
+.contactResources h2 {margin-bottom:32px}
+.contactResources .row a {display:flex;flex-direction:column;height:100%}
+.contactResources .row a>div {aspect-ratio:1.8;overflow:hidden;border-radius:20px;margin-bottom:20px}
+.contactResources img {width:100%;height:100%;object-fit:cover}
+.contactResources .row p {font-weight:420;font-size:16px;margin-bottom:16px}
+.contactResources .row span {margin-top:auto;display:flex;align-items:center;gap:10px;font-size:14px}
+.contactResources .row span i {background:var(--lime);border-radius:50%;padding:6px 10px}
+.contactQuestions {display:grid;grid-template-columns:1fr 1.65fr;gap:5vw}
+.contactQuestions details a {text-decoration:underline}
+.contactQuestions summary:after {flex:none}
+@media(max-width:990px){
+  .contactHero,.contactQuestions {grid-template-columns:minmax(0,1fr)}
+  .contactLead {gap:36px}
+  .contactLead h1 {max-width:none}
+  .contactLead>img {object-position:center 35%}
+  .contactLead:after {background:linear-gradient(90deg,#06100ef7,#06100e55),linear-gradient(0deg,#09130e88,transparent)}
+  #enquiry {max-width:none}
+}
+@media(max-width:575px){
+  .contactHero {border-radius:22px}
+  .contactLead,#enquiry {padding:28px 20px}
+  .contactLead h1 {font-size:clamp(30px,8.8vw,44px);margin:16px 0}
+  .contactLead p,.contactLinks a {font-size:14px}
+  .contactLinks i:first-child {width:32px;height:32px;font-size:15px}
+  .contactLinks {gap:10px}
+  .contactLinks a {gap:8px}
+  .contactLinks .bi-arrow-down {display:none}
+  .topicOptions {display:grid;grid-template-columns:1fr 1fr}
+  .topicOptions span {font-size:12px;padding:10px 6px;gap:4px;justify-content:center;min-height:44px}
+  .contactQuestions {gap:28px}
+}
+@media(max-width:360px){
+  .topicOptions span i {display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .contactLead>img {animation:focusIn 1.2s ease-out}
+  .contactLead h1,.contactLead p,.contactLinks,#enquiry,.fieldHint,.draftBackup,.copyTools span:not(:empty) {animation:rise .6s ease-out backwards}
+  .contactLead p {animation-delay:.1s}
+  .contactLinks {animation-delay:.22s}
+  #enquiry {animation-delay:.13s}
+  .contactLinks i,.topicOptions span,#enquiry input,#enquiry textarea {transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+  .topicOptions input:checked+span i {animation:focusIn .35s ease-out}
+  .contactResources img {transition:transform .65s ease}
+  .contactResources .row a:hover img {transform:scale(1.055)}
+  #enquiry .primary:hover i {transform:translate(2px,-2px)}
+}

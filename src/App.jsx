@@ -58,7 +58,7 @@ export default function App(){
         observer.unobserve(entry.target)
       }
     },{rootMargin:"0px 0px 40px"})
-    document.querySelectorAll("section > .row,.sceneGrid,.projectInvite,section.soft .wrap,.postCard,.storyText img,.legalItem,.featureImage,.videoGallery figure,.gallery,.showcase,.content .panel").forEach(element=>{
+    document.querySelectorAll("section > .row,.sceneGrid,.projectInvite,section.soft .wrap,.postCard,.storyText img,.legalItem,.featureImage,.videoGallery figure,.contactMap,.contactQuestions,.gallery,.showcase,.content .panel").forEach(element=>{
       element.classList.add("reveal")
       observer.observe(element)
     })
