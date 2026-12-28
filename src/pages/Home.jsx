@@ -1,3 +1,4 @@
+import {Words, WaveField} from '../Kinetics'
 import {useReducedMotion} from '../useMotion'
 import { Link } from '../navigation'
 import { Teams, FieldStories } from '../HomeSections'
@@ -35,11 +36,12 @@ export default function Home(){
   const [id,headline,accent,text,cta,href,uptime]=slides[current]
   return <>
     <div className="hero">
+      <WaveField/>
       <Photo id={id} key={id} fetchPriority="high"/>
       <div className="wrap">
         <div aria-live="off" className="slide" key={current}>
           <small>Industrial IoT solutions</small>
-          <h1>{headline}<br/><em>{accent}</em></h1>
+          <h1><Words>{headline}</Words><br/><em><Words offset={3}>{accent}</Words></em></h1>
           <p>{text}</p>
           <div className="d-flex flex-wrap gap-3">
             <Link className="primary" href={href}>{cta}<i className="bi bi-arrow-right"/></Link>

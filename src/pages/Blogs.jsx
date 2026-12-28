@@ -1,3 +1,4 @@
+import {Words} from '../Kinetics'
 import {useState} from 'react'
 import { Link } from '../navigation'
 import { Page, Photo } from '../Layout'
@@ -62,7 +63,7 @@ export function BlogArticle({post}){
       <div className="storyTitle">
         <Link href="/blogs"><i className="bi bi-arrow-left"/> All blogs</Link>
         <small>{category} · {Math.ceil(sections.flat().join(" ").split(/\s+/).length/200)} min read</small>
-        <h1>{title}</h1>
+        <h1><Words>{title}</Words></h1>
         <p>{intro}</p>
       </div>
       <Photo className="storyCover" id={photos[0]} alt={descriptions[photos[0]]} fetchPriority="high"/>

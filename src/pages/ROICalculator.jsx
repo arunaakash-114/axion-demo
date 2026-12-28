@@ -1,4 +1,5 @@
-﻿import {useState} from 'react'
+import {Words} from '../Kinetics'
+import {useState} from 'react'
 import {Link} from '../navigation'
 import './roi.css'
 
@@ -64,7 +65,7 @@ export default function ROICalculator(){
   const payback=!monthly?'No recovery':monthly<cost/12?'Over 12 months':cost/monthly<0.1?'< 0.1 month':+(cost/monthly).toFixed(1)+' mo'
   return <div className="wrap roiPage">
     <div className="roiHeader">
-      <div><small>Downtime planning</small><h1>ROI Calculator</h1>
+      <div><small>Downtime planning</small><h1><Words>ROI Calculator</Words></h1>
         <p>Estimate what recovering lost production hours could mean for your first year.</p>
       </div>
       <div className="roiActions">

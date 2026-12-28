@@ -1,4 +1,5 @@
-﻿import {useState} from 'react'
+import {Words} from '../Kinetics'
+import {useState} from 'react'
 import {Link} from '../navigation'
 import {Photo} from '../Layout'
 import {contact} from '../contact'
@@ -100,7 +101,7 @@ export default function ContactUs(){
         <Photo id={3862135} alt="" fetchPriority="high"/>
         <div>
           <small>Contact Us</small>
-          <h1>Let’s talk about <em>your shop floor.</em></h1>
+          <h1><Words>Let’s talk about</Words> <em><Words offset={3}>your shop floor.</Words></em></h1>
           <p>From a single CNC machine to a second production site, tell us what you want to measure and where you need help.</p>
         </div>
         <div className="contactLinks">

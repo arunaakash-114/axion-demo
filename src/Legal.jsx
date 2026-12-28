@@ -1,3 +1,4 @@
+import {Words} from './Kinetics'
 import { Link } from './navigation'
 import {contact} from './contact'
 import './legal.css'
@@ -5,7 +6,7 @@ import './legal.css'
 export default function Legal({title,intro,sections,other}){
   return <div className="legal wrap">
     <small>Axion / Website policies</small>
-    <h1>{title}</h1>
+    <h1><Words>{title}</Words></h1>
     <p>{intro}</p>
     <div className="legalBody">
       <div className="legalIndex">

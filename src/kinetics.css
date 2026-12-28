@@ -1,0 +1,66 @@
+.siteFooter {position:relative; isolation:isolate}
+.waveField {
+  position:absolute; inset:auto 0 0; width:100%; height:min(42%,240px);
+  z-index:-1; pointer-events:none; mask-image:linear-gradient(90deg,#0005,#000);
+}
+.hero .waveField {opacity:.74}
+.siteFooter .waveField {opacity:.58}
+@keyframes wordLift {
+  from {opacity:0;transform:translateY(.48em) skewY(6deg);clip-path:inset(0 0 98%)}
+  to {opacity:1;transform:none;clip-path:inset(-25%)}
+}
+@keyframes titleLift {
+  from {opacity:.15;translate:0 24px;transform:skewY(3deg)}
+}
+@keyframes cardLift {
+  from {opacity:.15;transform:perspective(950px) translateY(36px) rotateX(12deg) scale(.96)}
+}
+@keyframes lightDrift {
+  from {translate:-25% -20%}
+  to {translate:42% 16%}
+}
+@keyframes lightSweep {to {translate:420% 0}}
+@keyframes depthScroll {
+  from {translate:0 -5%}
+  to {translate:0 5%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .motionWord {
+    display:inline-block;max-width:100%;overflow-wrap:anywhere;
+    transform-origin:left bottom;
+    animation:wordLift .69s calc(50ms + var(--beat)*52ms) var(--ease-out) backwards
+  }
+  .page-home .hero h1 em,.hero .slide h1,.banner .wrap h1 {animation:none}
+  main h2.reveal.entered {transform-origin:left center;animation:titleLift .72s var(--ease-out) backwards}
+  main :is(.postCard,.gallery,.sceneGrid a,.panel,.videoGallery figure,.contactResources .row a).reveal.entered {
+    transform-origin:center bottom;
+    animation-name:cardLift;animation-duration:.82s;animation-fill-mode:backwards
+  }
+  .banner:before {
+    content:"";position:absolute;pointer-events:none;z-index:-1;
+    width:60%;height:130%;left:-14%;top:-38%;
+    background:radial-gradient(ellipse,#bafa492b,transparent 68%);
+    animation:lightDrift 9s ease-in-out infinite alternate
+  }
+  .primary {position:relative;overflow:hidden}
+  .primary:before {
+    content:"";position:absolute;inset:0 auto 0 -45%;width:40%;pointer-events:none;
+    background:linear-gradient(105deg,transparent,#fff7,transparent)
+  }
+  .primary:is(:hover,:focus-visible):before {animation:lightSweep .75s ease-out}
+  @supports (animation-timeline:view()){
+    .cover,.sceneGrid a,.postCard .ratio {view-timeline:--photo}
+    .cover>img,.sceneGrid a>img,.postCard .ratio>img {
+      scale:1.12;
+      animation-name:depthScroll;animation-duration:auto;animation-timing-function:linear;
+      animation-timeline:--photo;animation-range:entry 0% exit 100%;
+      animation-fill-mode:both
+    }
+  }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  .tiltSurface {
+    rotate:var(--tilt,1 0 0 0deg);
+    transition:rotate .32s ease-out;
+  }
+}

@@ -1,3 +1,4 @@
+import {enableTilt} from './tilt'
 import {pointerWaves} from './pointerWaves'
 import {useEffect, useSyncExternalStore} from 'react'
 
@@ -12,7 +13,7 @@ export function useReducedMotion(){
 }
 
 const revealTargets = [
-  '.sceneGrid a','.projectInvite','.postCard','.storyText img','.legalItem',
+  'main h2','.sceneGrid a','.projectInvite','.postCard','.storyText img','.legalItem',
   '.featureImage','.videoGallery figure','.gallery','.showcase','.content .panel',
   '.contactMap','.contactQuestions','.caseStudy li','.caseAnswer','.scenarioGrid',
   '.soft .border-top','.contactResources .row a','.teamImage','.feature img',
@@ -68,5 +69,9 @@ export function useMotion(){
 
   useEffect(()=>{
     if(!reduced) return pointerWaves()
+  },[reduced])
+
+  useEffect(()=>{
+    if(!reduced) return enableTilt()
   },[reduced])
 }

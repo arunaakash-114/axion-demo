@@ -1,3 +1,4 @@
+import {WaveField} from './Kinetics'
 import { Link } from './navigation'
 import { solutions } from './catalog'
 import { contact } from './contact'
@@ -7,6 +8,7 @@ const year = new Date().getFullYear()
 
 export default function Footer(){
   return <footer className="siteFooter">
+      <WaveField/>
     <div className="wrap">
       <div className="footerGrid">
         <div className="footerBrand">
