@@ -6,7 +6,7 @@
 .legal h2 {font-size:clamp(24px,2.4vw,36px);margin-bottom:15px}
 .legalItem,#questions {scroll-margin-top:110px}
 .legalItem {margin-bottom:44px}
-.legalItem a {color:var(--green);text-decoration:underline}
+.legalItem a {color:var(--link);text-decoration:underline}
 .legalItem p {max-width:74ch}
 .footerPolicies {display:flex;gap:20px;flex-wrap:wrap}
 @media(max-width:760px){

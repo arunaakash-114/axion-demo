@@ -1,5 +1,5 @@
 export function enableTilt(){
-  const surfaces=document.querySelectorAll('.sceneGrid a,.gallery,.postCard .ratio,.caseAnswer,.teamImage,.scenarioGrid>div,.videoGallery figure')
+  const surfaces=document.querySelectorAll('.sceneGrid a,.gallery,.postCard .ratio,.caseAnswer,.teamImage,.scenarioGrid>div')
   const controller=new AbortController()
   const options={signal:controller.signal}
   let frame

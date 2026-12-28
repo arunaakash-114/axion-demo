@@ -1,5 +1,5 @@
 import {WaveField} from './Kinetics'
-import { Link } from './navigation'
+import {Link, Logo} from './navigation'
 import { solutions } from './catalog'
 import { contact } from './contact'
 import './contact.css'
@@ -12,7 +12,7 @@ export default function Footer(){
     <div className="wrap">
       <div className="footerGrid">
         <div className="footerBrand">
-          <Link href="/" className="logo"><i/>Axion</Link>
+          <Logo/>
           <p>Machine monitoring, maintenance planning and production insights for connected factories.</p>
           <Link className="primary" href="/contact-us">Discuss your project <i className="bi bi-arrow-up-right"/></Link>
         </div>
@@ -39,7 +39,7 @@ export default function Footer(){
         </div>
       </div>
       <div className="footerBase">
-        <span>© {year} Axion</span>
+        <span>© {year} STM MEXA</span>
         <div className="footerPolicies">
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>

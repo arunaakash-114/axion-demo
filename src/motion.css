@@ -9,14 +9,14 @@
   body .solutionLine button[aria-expanded=true] {cursor:default}
 }
 header nav>div:not(:last-child)>a:is(:hover,:focus-visible) {
-  color:#355f0f;
-  background:#e8facd;
-  box-shadow:0 0 0 6px #e8facd;
+  color:#2b3990;
+  background:#ffe6e3;
+  box-shadow:0 0 0 6px #ffe6e3;
   border-radius:5px;
 }
 header aside a:is(:hover,:focus-visible) {
-  background:#e8facd;
-  color:#233a10;
+  background:#ffe6e3;
+  color:#465873;
 }
 footer a:not(.logo,.primary):is(:hover,:focus-visible),
 main p a:is(:hover,:focus-visible) {
@@ -24,10 +24,10 @@ main p a:is(:hover,:focus-visible) {
   text-underline-offset:4px;
 }
 body a[href]:focus-visible {
-  outline:3px solid #51820e;
+  outline:3px solid #2b3990;
   outline-offset:5px;
 }
-:is(footer,.hero,.banner,.contactLead) a[href]:focus-visible {outline-color:var(--lime)}
+:is(footer,.hero,.banner,.contactLead) a[href]:focus-visible {outline-color:var(--accent)}
 .pointerWave {
   position:fixed;
   z-index:9999;
@@ -36,8 +36,8 @@ body a[href]:focus-visible {
   width:23px;
   height:23px;
   border-radius:50%;
-  border:1px solid #c0f860;
-  box-shadow:0 0 0 1px #243d1266, 0 0 7px #a8ee4742;
+  border:1px solid #ff8277;
+  box-shadow:0 0 0 1px #46587366, 0 0 7px #ff827742;
   --spread:2.1;
   --strength:.58;
 }
@@ -65,8 +65,8 @@ body a[href]:focus-visible {
     height:32px;
     margin:-16px 0 0 -16px;
     border-radius:50%;
-    border:1px solid #c0f860;
-    box-shadow:0 0 0 1px #18281099, inset 0 0 0 1px #18281099;
+    border:1px solid #ff8277;
+    box-shadow:0 0 0 1px #091d3999, inset 0 0 0 1px #091d3999;
   }
   .hoverOrbit::before,.hoverOrbit::after {
     content:"";
@@ -76,14 +76,14 @@ body a[href]:focus-visible {
   }
   .hoverOrbit::before {
     inset:4px;
-    border:2px dashed #9ada38;
-    filter:drop-shadow(0 0 1px #172510);
+    border:2px dashed #ef4236;
+    filter:drop-shadow(0 0 1px #091d39);
   }
   .hoverOrbit::after {
     inset:-2px;
     border:3px solid transparent;
-    border-top-color:#88cc26;
-    border-bottom-color:#88cc26;
+    border-top-color:#ef4236;
+    border-bottom-color:#ef4236;
     animation-direction:reverse;
     animation-duration:1.8s;
   }
@@ -94,11 +94,11 @@ body a[href]:focus-visible {
 }
 .signal {
   position:absolute;left:6%;bottom:9%;display:flex;align-items:center;gap:16px;
-  background:#0c1915e8;backdrop-filter:blur(16px);border:1px solid #ffffff45;
+  background:#091d39e8;backdrop-filter:blur(16px);border:1px solid #ffffff45;
   border-radius:20px;padding:17px 23px;color:white;
 }
-.signal svg {width:56px;height:52px;flex:none;color:var(--lime)}
-.signal span {font-size:12px;color:#dbe5dd;display:block}
+.signal svg {width:56px;height:52px;flex:none;color:var(--accent)}
+.signal span {font-size:12px;color:#dee4ef;display:block}
 .signal strong {font-size:clamp(18px,1.6vw,25px);font-weight:620;letter-spacing:-.035em}
 @media(max-width:760px){
   .signal {gap:10px;padding:10px 14px;border-radius:15px}
@@ -106,8 +106,8 @@ body a[href]:focus-visible {
   .signal span {font-size:11px}
 }
 :is(.contents,.legalIndex) a[aria-current=location] {
-  color:var(--green);background:var(--fog);
-  box-shadow:inset 3px 0 #83bd32;padding-left:12px;
+  color:var(--link);background:var(--fog);
+  box-shadow:inset 3px 0 #ef4236;padding-left:12px;
 }
 @keyframes glideIn {from {translate:var(--from, -18px) 0;opacity:0}}
 @keyframes liftIn {from {translate:0 12px;opacity:0}}
@@ -128,13 +128,11 @@ body a[href]:focus-visible {
   header nav>div:not(:last-child)>a {position:relative}
   header nav>div:not(:last-child)>a:after {
     content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;
-    background:#7ab132;transform:scaleX(0);transform-origin:left;transition:transform .23s var(--ease-out);
+    background:#2b3990;transform:scaleX(0);transform-origin:left;transition:transform .23s var(--ease-out);
   }
   header nav>div>a:is(:hover,:focus-visible):after {transform:scaleX(1)}
   header aside a:hover {translate:3px 0}
   header aside a {transition:translate .2s,background .2s}
-  .logo:hover i {rotate:-6deg}
-  .logo i {transition:rotate .3s}
   :is(.primary,.more,.secondary,button):active {scale:.975}
   :is(.primary,.more,.secondary,button) {transition-property:background,color,transform,scale;transition-duration:.2s}
   .footerGrid.entered>div,.scenarioGrid.entered>div,.showcase.entered>.solutionRow>.solutionLine {
@@ -170,8 +168,6 @@ body a[href]:focus-visible {
   .page-help-center summary:after {transition:rotate .26s}
   .page-help-center details[open] summary:after {rotate:180deg}
   .page-help-center .content>label {animation:unfold .55s ease-out}
-  .page-gallery .videoGallery figure.entered {animation:glideIn .58s var(--ease-out)}
-  .page-gallery .videoGallery figure+figure {--from:16px}
   .page-gallery .gallery.entered {animation:unfold .48s var(--ease-out)}
   .gallery-view[data-direction] img {animation:glideIn .35s var(--ease-out)}
   .gallery-view[data-direction=next] img {--from:18px}

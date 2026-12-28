@@ -15,7 +15,7 @@ class AppBoundary extends Component {
   render() {
     if (!this.state.failed) return this.props.children
     return <main className="wrap py-5" role="alert">
-      <h1>Axion couldn’t display this page</h1>
+      <h1>STM MEXA couldn’t display this page</h1>
       <p>Reload the page to try again.</p>
       <button className="primary" onClick={() => window.location.reload()}>Reload page</button>
     </main>

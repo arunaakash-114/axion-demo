@@ -1,4 +1,4 @@
-import {Words} from './Kinetics'
+import {Words, WaveField} from './Kinetics'
 import Signal from './Signal'
 import { Link } from './navigation'
 import { sitePath, siteHref } from './sitePaths'
@@ -17,6 +17,7 @@ export function Photo({id,alt='',...props}){
     }}/>
 }
 
+const overlays={'About Us':'network',Gallery:'scanner','Help Center':'radar'}
 const covers={"Getting Started":3862135,"Site Map":4483608,"Page not found":209251,"Gallery":2760243,"Help Center":3846554,"Blogs":1108101,"Solutions":256297,"Contact Us":3862618,"About Us":3862618}
 const headings=["Plan service around actual use","See where output falls behind","Keep revisions in sync","Trace energy use to each job","Understand every stop","Put the next action in view","Stay connected across the plant"]
 
@@ -24,10 +25,12 @@ export function Page({title,intro,children}){
   const index=solutions.findIndex(s=>s.url===sitePath)
   return <>
     <div className="banner">
-      <div className='cover'><Photo id={photos[index] || covers[title]}/>{index>=0 && index<7 && <Signal index={index} example={examples[index]}/>}</div>
+      <div className='cover'><Photo id={photos[index] || covers[title]}/>
+        {overlays[title] && <WaveField effect={overlays[title]}/>}
+        {index>=0 && index<7 && <Signal index={index} example={examples[index]}/>}</div>
       <div className="wrap">
-        <small><Link href="/">Home</Link> / {index>=0?<Link href="/solutions">Solutions</Link>:title}</small>
-        <h1><Words>{title}</Words></h1><p>{intro}</p>
+        {intro && <small><Link href="/">Home</Link> / {index>=0?<Link href="/solutions">Solutions</Link>:title}</small>}
+        <h1><Words>{title}</Words></h1>{intro && <p>{intro}</p>}
       </div>
     </div>
     <section className="wrap content">

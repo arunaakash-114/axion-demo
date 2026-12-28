@@ -35,12 +35,12 @@ function ReturnChart({monthly,cost,money}){
     <div className="chartPlot" onMouseLeave={()=>setFocus(null)}>
       <svg viewBox="0 0 480 110" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="valueFill" x1="0" x2="0" y1="0" y2="1">
-          <stop stopColor="#bdf667" stopOpacity=".38"/><stop offset="1" stopColor="#bdf667" stopOpacity=".02"/>
+          <stop stopColor="#ff8277" stopOpacity=".38"/><stop offset="1" stopColor="#ff8277" stopOpacity=".02"/>
         </linearGradient></defs>
         {[10,40,70,100].map(y=><path key={y} stroke="#ffffff20" d={'M0 '+y+'h480'}/>)}
         <path d={`M0 100L480 ${end}V100Z`} fill="url(#valueFill)"/>
-        <path d={`M0 ${target}H480`} stroke="#d3dad6" strokeDasharray="6 5"/>
-        <path className="valueLine" d={`M0 100L480 ${end}`} pathLength="1" stroke="#bef966" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
+        <path d={`M0 ${target}H480`} stroke="#dee4ef" strokeDasharray="6 5"/>
+        <path className="valueLine" d={`M0 100L480 ${end}`} pathLength="1" stroke="#ff8277" strokeWidth="3" vectorEffect="non-scaling-stroke"/>
       </svg>
       <span className="chartMarker" style={{left:month/12*100+'%',top:position(month*monthly)/1.1+'%'}}/>
       {months.map(i=><button key={i} type="button" aria-label={'Month '+i+', recovered value '+money(i*monthly)}

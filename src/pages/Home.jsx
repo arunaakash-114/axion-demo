@@ -6,9 +6,9 @@ import { useEffect, useState } from 'react'
 import { SolutionShowcase, Photo } from '../Layout'
 
 const slides=[
-  [1108101,'Smarter factories.', 'Better decisions.', 'Monitor CNC machines, track production and reduce downtime with real-time shop floor insights.','Explore solutions','/solutions',94],
-  [256297,'Every machine.', 'One clear view.', 'Compare output against targets and spot production delays before the shift ends.','Track production','/solutions/production-monitoring',87],
-  [2760243,'Plan maintenance.', 'Protect uptime.', 'Use running hours and service history to schedule work around your production plan.','Plan maintenance','/solutions/maintenance-monitoring',96]
+  [1108101,'Smarter factories.', 'Better decisions.', 'Monitor CNC machines, track production and reduce downtime with real-time shop floor insights.','Explore solutions','/solutions',94,'network'],
+  [256297,'Every machine.', 'One clear view.', 'Compare output against targets and spot production delays before the shift ends.','Track production','/solutions/production-monitoring',87,'scanner'],
+  [2760243,'Plan maintenance.', 'Protect uptime.', 'Use running hours and service history to schedule work around your production plan.','Plan maintenance','/solutions/maintenance-monitoring',96,'radar']
 ]
 
 function Readout({uptime}){
@@ -33,9 +33,10 @@ export default function Home(){
     const timer = setTimeout(() => setCurrent((current + 1) % slides.length), 5000)
     return () => clearTimeout(timer)
   }, [current,paused])
-  const [id,headline,accent,text,cta,href,uptime]=slides[current]
+  const [id,headline,accent,text,cta,href,uptime,effect]=slides[current]
   return <>
     <div className="hero">
+      <WaveField key={effect} effect={effect}/>
       <WaveField/>
       <Photo id={id} key={id} fetchPriority="high"/>
       <div className="wrap">
@@ -45,7 +46,7 @@ export default function Home(){
           <p>{text}</p>
           <div className="d-flex flex-wrap gap-3">
             <Link className="primary" href={href}>{cta}<i className="bi bi-arrow-right"/></Link>
-            <Link className="secondary" href="/about-us">About Axion<i className="bi bi-arrow-up-right"/></Link>
+            <Link className="secondary" href="/about-us">About STM MEXA<i className="bi bi-arrow-up-right"/></Link>
           </div>
         </div>
         <Readout key={uptime} uptime={uptime}/>
@@ -69,7 +70,7 @@ export default function Home(){
     </section>
     <Teams/>
     <div className="feature"><section className="wrap"><div className="row align-items-center gx-4 gy-4">
-      <div className="col-lg-6"><Photo id={3862618} className="img-fluid" loading="lazy" alt="Engineers reviewing factory equipment"/></div>
+      <div className="col-lg-6"><div className="returnVisual"><Photo id={3862618} className="img-fluid" loading="lazy" alt="Engineers reviewing factory equipment"/><WaveField effect="growth"/></div></div>
       <div className="col-lg-6"><small>ROI Calculator</small><h2>What is an hour of uptime worth?</h2>
       <p>Estimate the first-year return from recovering lost production hours.</p><Link className="primary" href="/solutions/roi-calculator">Calculate ROI →</Link></div>
     </div></section></div>

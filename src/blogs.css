@@ -1,7 +1,7 @@
 ﻿.postCard{display:flex;flex-direction:column;align-items:start;height:100%;font-weight:400}
 .postCard h2{color:var(--ink);margin-bottom:14px}
-.postCard:hover h2{color:var(--green)}
-.storyTitle>a{color:var(--green);font-weight:650}
+.postCard:hover h2{color:var(--link)}
+.storyTitle>a{color:var(--link);font-weight:650}
 .readArticle{
   display:inline-flex;
   align-items:center;
@@ -16,7 +16,7 @@
   font-weight:620;
   line-height:1.2;
   letter-spacing:-.02em;
-  box-shadow:0 3px 8px #10171412;
+  box-shadow:0 3px 8px #102b4e12;
   transition:background .25s,color .25s,box-shadow .25s,transform .25s;
 }
 .readArticle i{
@@ -25,22 +25,22 @@
   width:36px;
   height:36px;
   border-radius:50%;
-  background:var(--lime);
+  background:var(--accent);
   color:var(--ink);
   font-size:17px;
   transition:background .25s,color .25s,transform .25s;
 }
 .postCard:is(:hover,:focus-visible) .readArticle{
-  background:var(--lime);
+  background:var(--accent);
   color:var(--ink);
-  box-shadow:0 6px 16px #14280a1a;
+  box-shadow:0 6px 16px #091d391a;
 }
 .postCard:is(:hover,:focus-visible) .readArticle i{
   background:var(--ink);
-  color:var(--lime);
+  color:var(--accent);
   transform:rotate(45deg);
 }
-.postCard:focus-visible{outline:3px solid var(--green);outline-offset:6px;border-radius:18px}
+.postCard:focus-visible{outline:3px solid var(--link);outline-offset:6px;border-radius:18px}
 @media(prefers-reduced-motion:no-preference){
   .postCard:hover .readArticle{transform:translateY(-2px)}
   .postCard:active .readArticle{transform:scale(.97)}
@@ -56,12 +56,12 @@
 .contents{position:sticky;top:112px;align-self:start}
 .contents a{display:block;border-top:1px solid var(--line);padding:15px 0;font-size:15px}
 .storyText h2{font-size:clamp(28px,3vw,40px);scroll-margin-top:110px}
-.storyText p{font-size:clamp(17px,1.36vw,19px);line-height:1.85;max-width:none;color:#34443c}
+.storyText p{font-size:clamp(17px,1.36vw,19px);line-height:1.85;max-width:none;color:#465873}
 .storyText img{aspect-ratio:1.95;margin:8px 0 46px}
 #checklist{scroll-margin-top:110px;margin-top:40px}
 #checklist ul{list-style:none;padding:0;margin:0}
 #checklist li{display:flex;gap:12px;margin:12px 0}
-#checklist i{color:var(--green)}
+#checklist i{color:var(--link)}
 .related{border-top:1px solid var(--line)}
 @media(max-width:840px){
   .storyLayout{display:block}

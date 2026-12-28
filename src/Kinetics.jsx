@@ -1,3 +1,4 @@
+import {drawOverlay} from './drawOverlay'
 import {Fragment, useEffect, useRef} from 'react'
 import {useReducedMotion} from './useMotion'
 
@@ -7,7 +8,7 @@ export function Words({children, offset=0}){
   </Fragment>)
 }
 
-export function WaveField(){
+export function WaveField({effect}){
   const canvas = useRef(null)
   const reduced = useReducedMotion()
   useEffect(()=>{
@@ -33,7 +34,8 @@ export function WaveField(){
       last=time
       drift+=(target-drift)*.065
       ctx.clearRect(0,0,width,height)
-      ctx.fillStyle='#cdff63'
+      if(effect) return drawOverlay(ctx,effect,width,height,phase,drift)
+      ctx.fillStyle='#ff8277'
       for(let row=0;row<16;row++){
         const depth=row/16
         ctx.globalAlpha=.12+.36*depth
@@ -63,6 +65,6 @@ export function WaveField(){
       document.removeEventListener('visibilitychange',sync)
       window.removeEventListener('pointermove',move)
     }
-  },[reduced])
-  return reduced ? null : <canvas className="waveField" aria-hidden="true" ref={canvas}/>
+  },[reduced,effect])
+  return reduced ? null : <canvas className={effect ? "coverMotion" : "waveField"} aria-hidden="true" ref={canvas}/>
 }

@@ -14,7 +14,7 @@ export function useReducedMotion(){
 
 const revealTargets = [
   'main h2','.sceneGrid a','.projectInvite','.postCard','.storyText img','.legalItem',
-  '.featureImage','.videoGallery figure','.gallery','.showcase','.content .panel',
+  '.featureImage','.gallery','.showcase','.content .panel',
   '.contactMap','.contactQuestions','.caseStudy li','.caseAnswer','.scenarioGrid',
   '.soft .border-top','.contactResources .row a','.teamImage','.feature img',
   '.roiNotes','.aboutIntro','.footerGrid'

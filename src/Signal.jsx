@@ -12,7 +12,7 @@
   <g key="order"><rect x="4" y="6" width="48" height="40" rx="5"/>
     {[16,26,36].map((y,i)=><path key={y} className="taskLine" style={{animationDelay:100+i*130+'ms'}} d={'M12 '+y+'h2m6 0h22'}/>)}</g>,
   <g key="alert"><rect x="14" y="4" width="28" height="44" rx="5"/><path d="M25 42h6"/>
-    <g className="notifyMark"><circle cx="37" cy="17" r="11" fill="#101714"/><path d="M32 17l4 4 6-8"/></g></g>
+    <g className="notifyMark"><circle cx="37" cy="17" r="11" fill="#102b4e"/><path d="M32 17l4 4 6-8"/></g></g>
 ]
 
 export default function Signal({index,example}){

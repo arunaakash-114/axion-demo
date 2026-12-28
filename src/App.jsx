@@ -1,7 +1,7 @@
 import {useMotion} from './useMotion'
 import './motion.css'
 import FurtherReading from './FurtherReading'
-import { Link } from './navigation'
+import {Link, Logo} from './navigation'
 import { sitePath } from './sitePaths'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsConditions from './pages/TermsConditions'
@@ -48,7 +48,7 @@ const pages = {
 const path = sitePath === '/roi-calculator' ? '/solutions/roi-calculator' : sitePath
 const route = routes.find(item=>item.url===path)
 const CurrentPage = route?.sections ? BlogArticle : pages[path]
-document.title = (route?.title ?? 'Page missing') + ' | Axion'
+document.title = (route?.title ?? 'Page missing') + ' | STM MEXA'
 
 export default function App(){
   const [open,setOpen] = useState(false)
@@ -71,7 +71,7 @@ export default function App(){
   return <>
     <a className="skipPage" href="#main">Skip to content</a>
     <header><div className="bar">
-      <Link href="/" className="logo"><i/>Axion</Link>
+      <Logo/>
       <button className="toggle" aria-expanded={mobile} onClick={()=>setMobile(!mobile)}>{mobile?"Close ×":"Menu ☰"}</button>
       <nav className={mobile?'visible':''}>
         {menu.map(({title,url})=><div key={url} className={path===url || path.startsWith(url+'/')?'active':''}>

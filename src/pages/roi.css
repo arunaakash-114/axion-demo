@@ -5,58 +5,58 @@
 .roiHeader small {margin-bottom:12px}
 .roiHeader p,.estimateResults p,.roiField p {margin:0}
 .roiHeader p {font-size:16px}
-.roiActions button,.roiActions select {background:white;border:1px solid #cfd8ce;border-radius:40px;padding:12px 17px;font-size:14px;font-weight:580}
+.roiActions button,.roiActions select {background:white;border:1px solid #c7d3e6;border-radius:40px;padding:12px 17px;font-size:14px;font-weight:580}
 .roiActions button {background:var(--ink);color:white;border-color:var(--ink)}
-.roiActions button:hover {background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.roiActions button:hover {background:var(--accent);color:var(--ink);border-color:var(--accent)}
 .roiActions i,.resetEstimate i {margin-right:5px}
 .roiWorkspace {display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .estimateInputs,.estimateResults {min-width:0;padding:clamp(24px,2.7vw,46px);border-radius:28px}
-.estimateInputs {border:1px solid var(--line);box-shadow:0 14px 44px #11382009;display:flex;flex-direction:column;justify-content:space-between}
+.estimateInputs {border:1px solid var(--line);box-shadow:0 14px 44px #2b399009;display:flex;flex-direction:column;justify-content:space-between}
 .estimateInputs h2 {font-size:27px;margin:0}
-.resetEstimate {font-size:13px;color:#45604b}
+.resetEstimate {font-size:13px;color:#465873}
 .roiField {padding:22px 0;border-bottom:1px solid var(--line)}
 .roiField label {font-size:15px;margin:0}
-.numericBox {border:1px solid #d7dfd7;border-radius:11px;background:#f6f8f5;color:#526557;font-size:14px;gap:5px;padding:9px 12px}
+.numericBox {border:1px solid #dee4ef;border-radius:11px;background:#f2f5fb;color:#2b3990;font-size:14px;gap:5px;padding:9px 12px}
 .numericBox input {font-weight:640;font-size:16px;color:var(--ink);width:94px;padding:0;background:none;appearance:textfield;text-align:right;margin:0;border:0}
 .numericBox input::-webkit-inner-spin-button,.numericBox input::-webkit-outer-spin-button {appearance:none}
 .numericBox input:focus {outline:none;box-shadow:none}
-.numericBox:focus-within {box-shadow:0 0 0 3px #bbef784a;border-color:#65943a}
+.numericBox:focus-within {box-shadow:0 0 0 3px #ff82774a;border-color:#2b3990}
 .numericBox:has([aria-invalid=true]) {border-color:#ab3022}
 .roiField input[type=range] {
   appearance:none;cursor:pointer;padding:0;border:0;height:24px;margin:12px 0 6px;
-  background:linear-gradient(to right,#639d24 var(--filled),#e6ebe5 var(--filled)) center / 100% 6px no-repeat;
+  background:linear-gradient(to right,#2b3990 var(--filled),#dee4ef var(--filled)) center / 100% 6px no-repeat;
 }
-.roiField input[type=range]::-webkit-slider-thumb {appearance:none;width:20px;height:20px;border-radius:50%;border:5px solid var(--ink);background:var(--lime);box-shadow:0 2px 6px #152b161f}
-.roiField input[type=range]::-moz-range-thumb {width:11px;height:11px;border-radius:50%;border:5px solid var(--ink);background:var(--lime)}
-.roiField p,.currencyNote {font-size:13px;line-height:1.5;color:#536059}
+.roiField input[type=range]::-webkit-slider-thumb {appearance:none;width:20px;height:20px;border-radius:50%;border:5px solid var(--ink);background:var(--accent);box-shadow:0 2px 6px #091d391f}
+.roiField input[type=range]::-moz-range-thumb {width:11px;height:11px;border-radius:50%;border:5px solid var(--ink);background:var(--accent)}
+.roiField p,.currencyNote {font-size:13px;line-height:1.5;color:#465873}
 .roiField .fieldError {color:#ab3022}
 .currencyNote,.roiInsight {display:flex;gap:9px;align-items:start;margin-top:22px}
-.estimateResults {background:radial-gradient(ellipse at top right,#284334,transparent 58%),#101b17;color:white;overflow-wrap:anywhere;display:flex;flex-direction:column}
-.estimateResults small {color:#e3efdf;margin:0}
-.estimateResults .roiBar i {color:var(--lime);font-size:24px}
-.estimateResults .roiValue {font-size:clamp(54px,5.5vw,90px);letter-spacing:-.06em;color:var(--lime);margin:8px 0 3px;font-weight:680}
-.estimateResults p {color:#d3ddd5;font-size:15px}
+.estimateResults {background:radial-gradient(ellipse at top right,#465873,transparent 58%),#091d39;color:white;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.estimateResults small {color:#f2f5fb;margin:0}
+.estimateResults .roiBar i {color:var(--accent);font-size:24px}
+.estimateResults .roiValue {font-size:clamp(54px,5.5vw,90px);letter-spacing:-.06em;color:var(--accent);margin:8px 0 3px;font-weight:680}
+.estimateResults p {color:#dee4ef;font-size:15px}
 .roiStats {display:grid;grid-template-columns:1fr 1fr .85fr;gap:10px;border-block:1px solid #ffffff26;margin:23px 0;padding:17px 0}
-.roiStats span,.scenarioGrid span {font-size:13px;color:#c6d3ca}
+.roiStats span,.scenarioGrid span {font-size:13px;color:#c7d3e6}
 .roiStats strong {font-size:clamp(18px,1.55vw,26px);letter-spacing:-.035em;font-weight:580;display:block;margin-top:4px}
 .returnChart {margin-top:auto}
-.chartLabels,.chartMonths {color:#cbd7cc;font-size:12px;flex-wrap:wrap}
-.chartLabels span:before {content:"";display:inline-block;width:15px;border-top:2px solid var(--lime);margin-right:6px;vertical-align:middle}
-.chartLabels span+span:before {border-top:2px dashed #cbd7cc}
+.chartLabels,.chartMonths {color:#c7d3e6;font-size:12px;flex-wrap:wrap}
+.chartLabels span:before {content:"";display:inline-block;width:15px;border-top:2px solid var(--accent);margin-right:6px;vertical-align:middle}
+.chartLabels span+span:before {border-top:2px dashed #c7d3e6}
 .chartPlot {position:relative;height:120px;margin:12px 6px 0}
 .chartPlot svg {width:100%;height:100%;display:block}
 .chartPlot button {position:absolute;width:8.33%;height:100%;top:0;transform:translateX(-50%)}
-.chartMarker {position:absolute;transform:translate(-50%,-50%);width:12px;height:12px;border:2px solid var(--lime);background:var(--ink);border-radius:50%;box-shadow:0 0 0 5px #bdf66728}
-.roiInsight {color:#e9f4df;background:#ffffff0d;border-radius:13px;padding:14px;font-size:14px}
-.roiInsight i {color:var(--lime)}
+.chartMarker {position:absolute;transform:translate(-50%,-50%);width:12px;height:12px;border:2px solid var(--accent);background:var(--ink);border-radius:50%;box-shadow:0 0 0 5px #ff827728}
+.roiInsight {color:#ffe6e3;background:#ffffff0d;border-radius:13px;padding:14px;font-size:14px}
+.roiInsight i {color:var(--accent)}
 .scenarioSection h2,.roiNotes h2 {font-size:clamp(30px,3vw,46px);margin-bottom:16px}
 .scenarioGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .scenarioGrid>div {background:var(--fog);padding:clamp(20px,2.2vw,38px);border-radius:20px;overflow-wrap:anywhere}
 .scenarioGrid .chosen {background:var(--ink);color:white}
-.scenarioGrid>div:not(.chosen) span {color:#48534b}
+.scenarioGrid>div:not(.chosen) span {color:#465873}
 .scenarioGrid h3 {font-size:19px}
 .scenarioGrid strong {display:block;font:720 clamp(24px,2.5vw,44px) "Manrope Variable",sans-serif;letter-spacing:-.045em;margin:25px 0 5px}
-.scenarioGrid .chosen strong {color:var(--lime)}
+.scenarioGrid .chosen strong {color:var(--accent)}
 .roiNotes {border-top:1px solid var(--line);padding-top:54px;display:grid;grid-template-columns:1fr 1.5fr;gap:30px}
 .roiNotes p {margin:15px 0 0;font-size:16px}
 @media(max-width:960px){
@@ -104,10 +104,10 @@
   .forecastJump {
     display:flex;align-items:center;gap:12px;background:var(--ink);color:white;
     padding:13px 18px;margin:0 0 16px;border-radius:16px;position:sticky;top:78px;z-index:3;
-    box-shadow:0 6px 20px #11201018;font-size:14px;
+    box-shadow:0 6px 20px #091d3918;font-size:14px;
   }
   .forecastJump:hover {color:white}
-  .forecastJump strong {margin-left:auto;color:var(--lime);font-size:18px;overflow-wrap:anywhere}
+  .forecastJump strong {margin-left:auto;color:var(--accent);font-size:18px;overflow-wrap:anywhere}
   #forecast {scroll-margin-top:160px}
   .roiField input {scroll-margin-top:175px}
 }

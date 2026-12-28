@@ -4,8 +4,8 @@
 .solutionReview {border-top:1px solid var(--line)}
 .solutionReview>h2 {margin-bottom:36px}
 .homeSolutions .more {background:var(--ink);color:white;border:0}
-.homeSolutions .more i {color:var(--lime)}
-.homeSolutions .more:hover {background:#304135}
+.homeSolutions .more i {color:var(--accent)}
+.homeSolutions .more:hover {background:#465873}
 
 .showcase {
   position:relative;
@@ -45,13 +45,13 @@
   font-size:22px;
 }
 .solutionLine button[aria-expanded=true] {cursor:default;color:var(--ink)}
-.solutionLine button[aria-expanded=true] i {background:var(--lime)}
+.solutionLine button[aria-expanded=true] i {background:var(--accent)}
 .solutionLine a {width:42px;height:42px;border:1px solid var(--line);border-radius:50%;font-size:17px}
-.solutionLine a:hover {background:var(--ink);color:var(--lime)}
+.solutionLine a:hover {background:var(--ink);color:var(--accent)}
 .solutionCopy {padding:0 28px 26px calc(var(--icon) + var(--gap))}
 .solutionCopy p {margin:-8px 0 16px;font-size:16px;line-height:1.55;max-width:38ch}
 .solutionCopy a {display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:650}
-.solutionCopy i {color:var(--green);font-size:18px}
+.solutionCopy i {color:var(--link);font-size:18px}
 .solutionVisual {
   position:absolute;
   inset:0 0 0 auto;
@@ -67,7 +67,7 @@
   left:5%;
   bottom:6%;
   width:min(90%,275px);
-  background:#101714eb;
+  background:#102b4eeb;
   color:white;
   border:1px solid #ffffff45;
   border-radius:18px;
@@ -75,10 +75,10 @@
   backdrop-filter:blur(14px);
 }
 .sampleReading div {display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:8px}
-.sampleReading span {font-size:11px;color:#e1e8df;border:1px solid #ffffff55;padding:1px 8px;border-radius:16px}
+.sampleReading span {font-size:11px;color:#dee4ef;border:1px solid #ffffff55;padding:1px 8px;border-radius:16px}
 .sampleReading strong {display:block;font-size:clamp(21px,2vw,27px);font-weight:600;letter-spacing:-.045em;margin:5px 0 12px}
-.sampleReading div:last-child {border-top:1px solid #ffffff36;padding-top:10px;color:#e1e8df}
-.sampleReading b {color:var(--lime);font-weight:550}
+.sampleReading div:last-child {border-top:1px solid #ffffff36;padding-top:10px;color:#dee4ef}
+.sampleReading b {color:var(--accent);font-weight:550}
 @media(prefers-reduced-motion:no-preference){
   .solutionVisual img {animation:focusIn .6s ease-out}
   .solutionCopy,.sampleReading {animation:rise .38s ease-out}

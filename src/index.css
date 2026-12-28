@@ -2,11 +2,14 @@
 @import '@fontsource-variable/inter/index.css';
 
 :root {
-  --ink: #101714;
-  --lime: #c0f860;
-  --fog: #f1f4f0;
-  --line: #dee4dd;
-  --green: #346312;
+  --ink: #102b4e;
+  --brand-blue: #2b3990;
+  --brand-red: #ef4236;
+  --mexa: linear-gradient(105deg,var(--brand-blue) 5%,#a63860 55%,var(--brand-red));
+  --accent: #ff8277;
+  --fog: #f2f5fb;
+  --line: #dee4ef;
+  --link: var(--brand-blue);
   --edge: clamp(12px, 2.2vw, 44px)
 }
 
@@ -31,7 +34,7 @@ button {
 
 a:hover,
 button:hover {
-  color: var(--green)
+  color: var(--link)
 }
 
 .wrap,
@@ -62,26 +65,8 @@ nav,
   height: 84px
 }
 
-.logo {
-  font: 850 33px "Manrope Variable", sans-serif;
-  letter-spacing: -2px;
-  gap: 9px
-}
-
-.logo i {
-  width: 38px;
-  height: 35px;
-  position: relative;
-  background: currentColor;
-  clip-path: polygon(0 100%, 43% 0, 60% 0, 100% 100%, 74% 100%, 51% 40%, 26% 100%)
-}
-
-.logo i:after {
-  content: "";
-  position: absolute;
-  inset: 0 48% 0 0;
-  background: #83be27
-}
+.logo img {display:block;width:clamp(108px,10vw,146px);height:auto}
+.siteFooter .logo {background:white;width:fit-content;padding:10px 14px;border-radius:12px}
 
 nav {
   gap: clamp(16px, 2.4vw, 44px);
@@ -98,7 +83,7 @@ nav .active>a:before {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #81bc21;
+  background: var(--brand-red);
   margin: 0 7px 2px 0
 }
 
@@ -120,7 +105,7 @@ aside {
   background: white;
   border: 1px solid var(--line);
   border-radius: 20px;
-  box-shadow: 0 18px 50px #10171420
+  box-shadow: 0 18px 50px #102b4e20
 }
 
 aside a {
@@ -144,7 +129,7 @@ nav div:last-child a,
   display: inline-flex;
   align-items: center;
   gap: 18px;
-  background: var(--lime);
+  background: var(--accent);
   color: var(--ink);
   padding: 15px 23px;
   border-radius: 40px;
@@ -175,19 +160,19 @@ nav div:last-child a {
 }
 
 .primary:hover {
-  background: #d5ff90;
-  color: #101714;
+  background: #ff8277;
+  color: #102b4e;
   transform: translateY(-3px)
 }
 
 nav div:last-child a:hover,
 .more:hover {
-  background: var(--lime);
+  background: var(--accent);
   color: var(--ink)
 }
 
 .more {
-  border: 1px solid #cdd5cc;
+  border: 1px solid #c7d3e6;
   background: white;
   padding: 12px 20px;
   font-size: 14px
@@ -210,7 +195,7 @@ a:hover .bi-arrow-right {
 .banner {
   position: relative;
   isolation: isolate;
-  background: #08110f;
+  background: #091d39;
   color: white;
   overflow: hidden;
   margin: 0 var(--edge);
@@ -237,7 +222,7 @@ a:hover .bi-arrow-right {
 .hero:after {
   content: "";
   z-index: -2;
-  background: linear-gradient(90deg, #07100ef7, #08120ed4 30%, #0b141044 63%, transparent), linear-gradient(transparent 55%, #040d0abb)
+  background: linear-gradient(90deg, #091d39f7, #091d39d4 30%, #091d3944 63%, transparent), linear-gradient(transparent 55%, #091d39bb)
 }
 
 .hero .wrap {
@@ -253,7 +238,7 @@ small {
   letter-spacing: 1.8px;
   font-weight: 680;
   margin-bottom: 16px;
-  color: #425540
+  color: #465873
 }
 
 small:before {
@@ -261,7 +246,7 @@ small:before {
   width: 15px;
   height: 12px;
   transform: skew(-25deg);
-  background: repeating-linear-gradient(90deg, #71a52a 0 3px, transparent 3px 6px)
+  background: repeating-linear-gradient(90deg, #2b3990 0 3px, transparent 3px 6px)
 }
 
 .hero small,
@@ -273,7 +258,7 @@ small:before {
 .hero small:before,
 .banner small:before,
 .feature small:before {
-  background: repeating-linear-gradient(90deg, var(--lime) 0 3px, transparent 3px 6px)
+  background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 6px)
 }
 
 h1,
@@ -293,11 +278,11 @@ h1 {
 
 em {
   font-style: normal;
-  color: var(--lime)
+  color: var(--accent)
 }
 
 p {
-  color: #536059;
+  color: #465873;
   font-size: 17px;
   max-width: 670px;
   margin-bottom: 26px;
@@ -309,7 +294,7 @@ p {
 .feature p {
   font-size: clamp(17px, 1.32vw, 21px);
   max-width: 520px;
-  color: #e2e7e3;
+  color: #dee4ef;
   margin-bottom: 32px
 }
 
@@ -321,7 +306,7 @@ p {
 }
 
 .controls span:last-child {
-  color: #bac5be
+  color: #c7d3e6
 }
 
 .controls>button {
@@ -349,7 +334,7 @@ p {
 }
 
 .ticks button[aria-pressed=true]:after {
-  background: var(--lime)
+  background: var(--accent)
 }
 
 .readout {
@@ -357,7 +342,7 @@ p {
   right: 4.5%;
   bottom: 40px;
   width: 284px;
-  background: #0b1914aa;
+  background: #091d39aa;
   border: 1px solid #ffffff40;
   backdrop-filter: blur(22px);
   border-radius: 22px;
@@ -367,7 +352,7 @@ p {
 
 .readout i {
   font-size: 21px;
-  color: var(--lime)
+  color: var(--accent)
 }
 
 .readout span {
@@ -379,7 +364,7 @@ p {
 
 .metrics {
   font-size: 12px;
-  color: #c7d3cc;
+  color: #c7d3e6;
   margin-top: 10px
 }
 
@@ -400,7 +385,7 @@ p {
 
 .spark b {
   width: 5px;
-  background: var(--lime);
+  background: var(--accent);
   border-radius: 3px;
   transform-origin: bottom
 }
@@ -449,7 +434,7 @@ details {
 }
 
 .solution:hover {
-  box-shadow: 0 14px 38px #0d281218;
+  box-shadow: 0 14px 38px #091d3918;
   color: var(--ink)
 }
 
@@ -470,7 +455,7 @@ details {
 }
 
 .solution:hover .float-end {
-  background: var(--lime)
+  background: var(--accent)
 }
 
 .solution p,
@@ -491,7 +476,7 @@ details {
 
 .soft strong {
   font: 600 16px monospace;
-  color: #487727
+  color: #2b3990
 }
 
 .feature,
@@ -543,11 +528,11 @@ footer {
 .banner a:hover,
 footer a:hover,
 footer button:hover {
-  color: var(--lime)
+  color: var(--accent)
 }
 
 .content a:not(.primary, .solution) {
-  color: var(--green)
+  color: var(--link)
 }
 
 .content p+h2 {
@@ -595,7 +580,7 @@ input,
   width: 100%;
   padding: 14px 16px;
   border-radius: 12px;
-  border: 1px solid #bbc5bb;
+  border: 1px solid #c7d3e6;
   margin-top: 8px;
   background: white;
   color: var(--ink)
@@ -603,14 +588,14 @@ input,
 
 input:focus,
 .form-control:focus {
-  outline: 3px solid #93c94077;
-  border-color: #567743;
+  outline: 3px solid #ef423677;
+  border-color: #2b3990;
   box-shadow: none
 }
 
 label+h2 {
   margin-top: 38px;
-  color: var(--green)
+  color: var(--link)
 }
 
 .page-roi-calculator .content>.row .panel {
@@ -619,7 +604,7 @@ label+h2 {
 }
 
 .page-roi-calculator .panel strong {
-  color: var(--lime);
+  color: var(--accent);
   font-size: 30px
 }
 
@@ -647,7 +632,7 @@ label+h2 {
 }
 
 .gallery-view::backdrop {
-  background: #06100ed9;
+  background: #091d39d9;
   backdrop-filter: blur(8px)
 }
 
@@ -680,7 +665,7 @@ footer {
 }
 
 .footerTop button {
-  color: var(--lime)
+  color: var(--accent)
 }
 
 @media(max-width:1050px) {
@@ -765,7 +750,7 @@ footer {
   }
 
   .hero:after {
-    background: linear-gradient(0deg, #07100f 13%, #07100fdb 46%, #07100f0a 100%), linear-gradient(90deg, #07100f70, transparent)
+    background: linear-gradient(0deg, #091d39 13%, #091d39db 46%, #091d390a 100%), linear-gradient(90deg, #091d3970, transparent)
   }
 
   .hero .wrap {
@@ -845,9 +830,7 @@ footer {
     font-size: 24px
   }
 
-  footer .logo {
-    width: 100%
-  }
+
 
   .panel {
     padding: 20px
@@ -976,5 +959,25 @@ footer {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important
+  }
+}
+
+/* MEXA wordmark colors */
+header nav div:last-child a, .primary, .homeSolutions .more {
+  background:var(--mexa);
+  color:white;
+}
+header nav div:last-child a:hover, .primary:hover, .homeSolutions .more:hover {
+  background:var(--brand-blue);
+  color:white;
+}
+.homeSolutions .more i {color:inherit}
+.hero em, .contactLead em {color:#ff766c}
+@media (forced-colors:none) {
+  :is(.solutionIntro,.roiHeader,.storyTitle,.legal) h1, .homeSolutions h2 {
+    width:fit-content;
+    background:linear-gradient(100deg,var(--brand-blue) 10%,#ad3451 65%,#cb3026);
+    background-clip:text;
+    color:transparent;
   }
 }
