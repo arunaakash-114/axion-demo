@@ -1,6 +1,6 @@
 import { Link } from '../navigation'
 import { Teams, FieldStories } from '../HomeSections'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { SolutionShowcase, Photo } from '../Layout'
 
 const slides=[
@@ -23,6 +23,10 @@ function Readout({uptime}){
 
 export default function Home(){
   const [current,setCurrent]=useState(0)
+  useEffect(() => {
+    const timer = setTimeout(() => setCurrent((current + 1) % slides.length), 5000)
+    return () => clearTimeout(timer)
+  }, [current])
   const [id,headline,accent,text,cta,href,uptime]=slides[current]
   return <>
     <div className="hero">
