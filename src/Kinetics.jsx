@@ -8,7 +8,7 @@ export function Words({children, offset=0}){
   </Fragment>)
 }
 
-export function WaveField({effect}){
+export function WaveField({effect,color='#ffffff'}){
   const canvas = useRef(null)
   const reduced = useReducedMotion()
   useEffect(()=>{
@@ -34,8 +34,8 @@ export function WaveField({effect}){
       last=time
       drift+=(target-drift)*.065
       ctx.clearRect(0,0,width,height)
-      if(effect) return drawOverlay(ctx,effect,width,height,phase,drift)
-      ctx.fillStyle='#ff8277'
+      if(effect) return drawOverlay(ctx,effect,width,height,phase,drift,color)
+      ctx.fillStyle=color
       for(let row=0;row<16;row++){
         const depth=row/16
         ctx.globalAlpha=.12+.36*depth
@@ -65,6 +65,6 @@ export function WaveField({effect}){
       document.removeEventListener('visibilitychange',sync)
       window.removeEventListener('pointermove',move)
     }
-  },[reduced,effect])
+  },[reduced,effect,color])
   return reduced ? null : <canvas className={effect ? "coverMotion" : "waveField"} aria-hidden="true" ref={canvas}/>
 }

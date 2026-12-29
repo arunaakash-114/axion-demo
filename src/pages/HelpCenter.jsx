@@ -1,6 +1,13 @@
 import { Link } from '../navigation'
 import {Page} from '../Layout'
 import {useState} from 'react'
+import './help.css'
+
+const topicIcons={
+  'Getting started':'rocket-takeoff',
+  'Understanding reports':'bar-chart-line',
+  'Troubleshooting':'tools'
+}
 
 const groups=[
   ['Getting started',[
@@ -24,13 +31,34 @@ export default function HelpCenter(){
   const [query,setQuery]=useState('')
   const matches=groups.map(([heading,items])=>[heading,items.filter(pair=>pair.join(' ').toLowerCase().includes(query.trim().toLowerCase()))]).filter(([,items])=>items.length)
   return <Page title="Help Center" intro="Find answers about setup, shift reports and missing readings.">
-    <div className="mb-4"><Link className="more" href="/getting-started">Start a pilot checklist →</Link></div>
-    <label>Search the help center<input type="search" placeholder="Try downtime or part count" value={query} onChange={e=>setQuery(e.target.value)}/></label>
-    {!matches.length && <p role="status">No answers found. Try a shorter term or contact the team.</p>}
-    {matches.map(([heading,items])=><div key={heading} className="mt-5">
-      <h2 className="fs-2">{heading}</h2>
-      {items.map(([q,a])=><details key={q}><summary>{q}</summary><p className="mt-3 mb-0">{a}</p></details>)}
-    </div>)}
-    <div className="mt-5 d-flex gap-4 flex-wrap align-items-center"><Link className="primary" href="/contact-us">Contact Us ↗</Link><Link href="/solutions/roi-calculator">Estimate ROI →</Link></div>
+    <div className="helpLayout">
+      <div className="helpTools">
+        <label className="helpSearch">Search the help center
+          <span><i className="bi bi-search" aria-hidden="true"/>
+            <input type="search" placeholder="Try downtime or part count" value={query} onChange={e=>setQuery(e.target.value)}/>
+          </span>
+        </label>
+        <div className="helpLinks">
+          <Link href="/getting-started"><i className="bi bi-list-check"/>Start a pilot checklist<i className="bi bi-arrow-right"/></Link>
+          <Link href="/solutions/roi-calculator"><i className="bi bi-calculator"/>Estimate ROI<i className="bi bi-arrow-right"/></Link>
+        </div>
+        <div className="helpContact">
+          <h2>Still need help?</h2>
+          <Link className="primary" href="/contact-us">Contact Us <i className="bi bi-arrow-up-right"/></Link>
+        </div>
+      </div>
+      <div className="helpAnswers">
+        <div role="status">
+          {query.trim() && (matches.length
+            ? <p>Matching questions: {matches.reduce((total,[,items])=>total+items.length,0)}</p>
+            : <div className="helpEmpty"><h2>No answers found</h2><p>Try a shorter term or contact the team.</p>
+              <button onClick={()=>setQuery('')}>Clear search</button></div>)}
+        </div>
+        {matches.map(([heading,items])=><div key={heading} className="helpGroup">
+          <h2><i className={'bi bi-'+topicIcons[heading]} aria-hidden="true"/>{heading}</h2>
+          {items.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+        </div>)}
+      </div>
+    </div>
   </Page>
 }

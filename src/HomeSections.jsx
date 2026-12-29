@@ -33,7 +33,7 @@ export function Teams(){
       <div className="col-lg-6">
         <div className="teamImage">
           <Photo key={team.image} id={team.image} loading="lazy" alt={team.alt}/>
-          <WaveField effect={["scanner","radar","network"][active]}/>
+          <WaveField color="#ffffff" effect={["scanner","radar","network"][active]}/>
           <span>0{active+1} / 03</span>
         </div>
       </div>
@@ -81,7 +81,7 @@ export function ProjectInvite(){
   return <section className="wrap">
     <div className="projectInvite">
       <Photo id={209251} loading="lazy" alt=""/>
-      <WaveField effect="network"/>
+      <WaveField color="#ffffff" effect="network"/>
       <div>
         <small>Start a project</small>
         <h2>Which machine would you start with?</h2>

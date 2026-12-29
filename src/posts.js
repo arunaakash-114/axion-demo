@@ -1,6 +1,7 @@
 export const posts = [
   {
     "url": "/blogs/shift-handover",
+    "addedAt": "2026-12-28T15:34:00+05:30",
     "related": [
       1,
       3
@@ -50,6 +51,7 @@ export const posts = [
   },
   {
     "url": "/blogs/cycle-counts",
+    "addedAt": "2026-12-21T10:15:00+05:30",
     "related": [
       0,
       5
@@ -99,6 +101,7 @@ export const posts = [
   },
   {
     "url": "/blogs/service-dates",
+    "addedAt": "2026-12-14T14:40:00+05:30",
     "related": [
       4,
       0
@@ -148,6 +151,7 @@ export const posts = [
   },
   {
     "url": "/blogs/material-delays",
+    "addedAt": "2026-12-07T09:20:00+05:30",
     "related": [
       4,
       1
@@ -197,6 +201,7 @@ export const posts = [
   },
   {
     "url": "/blogs/downtime-review",
+    "addedAt": "2026-11-30T16:45:00+05:30",
     "related": [
       3,
       2
@@ -246,6 +251,7 @@ export const posts = [
   },
   {
     "url": "/blogs/energy-per-part",
+    "addedAt": "2026-11-23T11:30:00+05:30",
     "related": [
       1,
       4

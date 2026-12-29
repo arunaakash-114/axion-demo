@@ -36,8 +36,8 @@ export default function Home(){
   const [id,headline,accent,text,cta,href,uptime,effect]=slides[current]
   return <>
     <div className="hero">
-      <WaveField key={effect} effect={effect}/>
-      <WaveField/>
+      <WaveField color="#ffffff" key={effect} effect={effect}/>
+      <WaveField color="#ffffff"/>
       <Photo id={id} key={id} fetchPriority="high"/>
       <div className="wrap">
         <div aria-live="off" className="slide" key={current}>
@@ -70,7 +70,7 @@ export default function Home(){
     </section>
     <Teams/>
     <div className="feature"><section className="wrap"><div className="row align-items-center gx-4 gy-4">
-      <div className="col-lg-6"><div className="returnVisual"><Photo id={3862618} className="img-fluid" loading="lazy" alt="Engineers reviewing factory equipment"/><WaveField effect="growth"/></div></div>
+      <div className="col-lg-6"><div className="returnVisual"><Photo id={3862618} className="img-fluid" loading="lazy" alt="Engineers reviewing factory equipment"/><WaveField color="#ffffff" effect="growth"/></div></div>
       <div className="col-lg-6"><small>ROI Calculator</small><h2>What is an hour of uptime worth?</h2>
       <p>Estimate the first-year return from recovering lost production hours.</p><Link className="primary" href="/solutions/roi-calculator">Calculate ROI →</Link></div>
     </div></section></div>

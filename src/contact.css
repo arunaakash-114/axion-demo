@@ -98,10 +98,6 @@
 .topicOptions input:checked+span i {color:var(--accent)}
 .topicOptions input:focus-visible+span {outline:3px solid #ef4236;outline-offset:2px}
 .messageCount {float:right;color:#465873;font-weight:450;font-size:12px}
-#enquiry .primary {background:var(--ink);color:white}
-#enquiry .primary i {color:var(--accent)}
-#enquiry .primary:hover {background:var(--accent);color:var(--ink)}
-#enquiry .primary:hover i {color:var(--ink)}
 #enquiry p {font-size:13px}
 .draftHint {text-align:center;margin:13px 0 0}
 .fieldHint {margin:-5px 0 16px}

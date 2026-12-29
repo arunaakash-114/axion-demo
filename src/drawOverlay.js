@@ -2,7 +2,7 @@
 const points=[[.06,.7],[.23,.43],[.4,.67],[.56,.29],[.73,.53],[.92,.22],[.84,.85],[.28,.1]]
 const links=[[0,1],[1,2],[2,3],[3,4],[4,5],[4,6],[1,7],[7,3],[2,6],[1,3]]
 
-export function drawOverlay(ctx,effect,w,h,t,drift){
+export function drawOverlay(ctx,effect,w,h,t,drift,color){
   const size=Math.min(w,h)
   function dot(x,y,r,alpha){
     ctx.globalAlpha=alpha
@@ -18,7 +18,7 @@ export function drawOverlay(ctx,effect,w,h,t,drift){
     ctx.stroke()
   }
   ctx.save()
-  ctx.fillStyle=ctx.strokeStyle='#ff8277'
+  ctx.fillStyle=ctx.strokeStyle=color
   if(effect==='network'){
     const nodes=points.map(([x,y],i)=>[
       w*(x+.028*Math.sin(t+i)+drift*.02),h*(y+.045*Math.cos(t+i))
@@ -59,9 +59,9 @@ export function drawOverlay(ctx,effect,w,h,t,drift){
   }else if(effect==='scanner'){
     const x=w*(.5+.42*Math.sin(t+drift*.25))
     const gradient=ctx.createLinearGradient(x-45,0,x+45,0)
-    gradient.addColorStop(0,'#ff827700')
-    gradient.addColorStop(.5,'#ff827755')
-    gradient.addColorStop(1,'#ff827700')
+    gradient.addColorStop(0,color+'00')
+    gradient.addColorStop(.5,color+'55')
+    gradient.addColorStop(1,color+'00')
     ctx.fillStyle=gradient
     ctx.fillRect(x-45,0,90,h)
     line(x,0,x,h,.85)
@@ -89,8 +89,8 @@ export function drawOverlay(ctx,effect,w,h,t,drift){
     ctx.rotate(angle)
     if(ctx.createConicGradient){
       const glow=ctx.createConicGradient(0,0,0)
-      glow.addColorStop(.83,'#ff827700')
-      glow.addColorStop(1,'#ff827766')
+      glow.addColorStop(.83,color+'00')
+      glow.addColorStop(1,color+'66')
       ctx.fillStyle=glow
       dot(0,0,radius,1)
     }

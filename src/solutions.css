@@ -45,7 +45,7 @@
   font-size:22px;
 }
 .solutionLine button[aria-expanded=true] {cursor:default;color:var(--ink)}
-.solutionLine button[aria-expanded=true] i {background:var(--accent)}
+.solutionLine button[aria-expanded=true] i {background:var(--accent);color:white}
 .solutionLine a {width:42px;height:42px;border:1px solid var(--line);border-radius:50%;font-size:17px}
 .solutionLine a:hover {background:var(--ink);color:var(--accent)}
 .solutionCopy {padding:0 28px 26px calc(var(--icon) + var(--gap))}

@@ -28,15 +28,31 @@ const descriptions={
   257700:'Towers and pipework at an industrial plant'
 }
 
-function PostCards({items}){
+const readingMinutes=sections=>Math.ceil(sections.flat().join(" ").split(/\s+/).length/200)
+
+const addedFormat=new Intl.DateTimeFormat('en-IN',{
+  day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',
+  hour12:true,timeZone:'Asia/Kolkata'
+})
+
+function AddedTime({post}){
+  return <time className="blogAdded" dateTime={post.addedAt}>
+    <i className="bi bi-calendar3" aria-hidden="true"/>
+    Added {addedFormat.format(new Date(post.addedAt))} IST
+  </time>
+}
+
+function PostCards({items,listing=false}){
   return <div className="row gy-5">{items.map(post=>
     <article key={post.url} className="col-md-6">
       <Link className="postCard" href={post.url}>
         <div className="ratio ratio-16x9 mb-4">
           <Photo id={post.photos[0]} loading="lazy" className="object-fit-cover"/>
+          {listing && <span className="blogDuration"><i className="bi bi-clock" aria-hidden="true"/> {readingMinutes(post.sections)} min read</span>}
         </div>
         <small>{post.category}</small>
         <h2 className="fs-2">{post.title}</h2>
+        <AddedTime post={post}/>
         <p>{post.intro}</p>
         <span className="readArticle">Read article <i aria-hidden="true" className="bi bi-arrow-up-right"/></span>
       </Link>
@@ -45,12 +61,29 @@ function PostCards({items}){
 
 export default function Blogs(){
   const [query,setQuery]=useState('')
-  const filtered=posts.filter(post=>[post.title,post.intro,post.category,...post.sections.flat()].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+  const [topic,setTopic]=useState('')
+  const term=query.trim().toLowerCase()
+  const filtered=posts.filter(post=>(!topic || post.category===topic) &&
+    [post.title,post.intro,post.category,...post.sections.flat()].join(' ').toLowerCase().includes(term))
   return <Page title="Blogs" intro="Practical guides, worked examples and checklists for manufacturing teams.">
-    <label className="mb-4">Search articles<input type="search" placeholder="Try maintenance or inspection" value={query} onChange={e=>setQuery(e.target.value)}/></label>
-    {!filtered.length && <p role="status">No articles found. <button onClick={()=>setQuery("")}>Clear search</button></p>}
-    <PostCards items={filtered}/>
-    <Link className="more mt-5" href="/help-center">Explore the Help Center →</Link>
+    <div className="blogLibrary">
+      <div className="blogToolbar">
+        <h2>Articles <span aria-live="polite" aria-atomic="true">{filtered.length}<span className="visually-hidden"> articles found</span></span></h2>
+        <label><i className="bi bi-search" aria-hidden="true"/>
+          <input type="search" aria-label="Search articles" placeholder="Search articles" value={query} onChange={e=>setQuery(e.target.value)}/>
+        </label>
+        <select className="form-select" aria-label="Filter by topic" value={topic} onChange={e=>setTopic(e.target.value)}>
+          <option value="">All topics</option>
+          {[...new Set(posts.map(post=>post.category))].map(name=><option key={name}>{name}</option>)}
+        </select>
+      </div>
+      {filtered.length ? <PostCards items={filtered} listing/> :
+        <div className="blogEmpty" role="status"><h3>No articles found</h3>
+          <p>Try another topic or a shorter search.</p>
+          <button onClick={()=>{setQuery('');setTopic('')}}>Clear filters</button>
+        </div>}
+    </div>
+    <Link className="more blogHelpLink mt-5" href="/help-center">Explore the Help Center →</Link>
   </Page>
 }
 
@@ -62,8 +95,9 @@ export function BlogArticle({post}){
     <article className="story wrap">
       <div className="storyTitle">
         <Link href="/blogs"><i className="bi bi-arrow-left"/> All blogs</Link>
-        <small>{category} · {Math.ceil(sections.flat().join(" ").split(/\s+/).length/200)} min read</small>
+        <small>{category} · {readingMinutes(sections)} min read</small>
         <h1><Words>{title}</Words></h1>
+        <AddedTime post={post}/>
         <p>{intro}</p>
       </div>
       <Photo className="storyCover" id={photos[0]} alt={descriptions[photos[0]]} fetchPriority="high"/>

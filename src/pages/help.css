@@ -1,0 +1,57 @@
+.helpLayout {
+  display:grid;
+  grid-template-columns:minmax(310px,31%) minmax(0,1fr);
+  gap:clamp(36px,6vw,100px);
+  align-items:start;
+}
+.helpTools {
+  position:sticky;
+  top:110px;
+  padding:24px;
+  border-radius:24px;
+  background:var(--fog);
+}
+.helpSearch {font-size:18px;margin:0;max-width:none}
+.helpSearch span {display:block;position:relative;margin-top:14px}
+.helpSearch i {position:absolute;top:50%;left:15px;transform:translateY(-50%);color:var(--link)}
+.helpSearch input {font-size:14px;font-weight:450;padding:15px 8px 15px 42px}
+.helpLinks {margin:16px 0}
+.helpLinks a {display:flex;gap:12px;align-items:center;padding:14px 0;font-size:15px}
+.helpLinks a+a {border-top:1px solid var(--line)}
+.helpLinks i {font-size:18px}
+.helpLinks i:last-child {margin-left:auto}
+.helpLinks a:hover {text-decoration:underline}
+.helpContact {background:var(--ink);color:white;padding:24px;border-radius:18px}
+.helpContact h2 {font-size:23px;margin-bottom:16px;color:white}
+.helpGroup+.helpGroup {margin-top:44px}
+.helpGroup h2,.helpEmpty h2 {
+  display:flex;align-items:center;gap:14px;
+  font-size:clamp(23px,2.1vw,34px);margin-bottom:18px;
+}
+.helpGroup h2 i {
+  display:grid;place-items:center;flex:none;
+  width:44px;height:44px;border-radius:14px;
+  background:var(--mexa);color:white;font-size:20px;
+}
+.helpGroup details {max-width:none;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0}
+.helpGroup summary {padding:18px 14px;align-items:center}
+.helpGroup summary:hover {color:var(--link)}
+.helpGroup summary:after {
+  display:grid;place-items:center;flex:none;
+  width:30px;height:30px;border-radius:50%;background:var(--fog);
+  font-size:20px;line-height:1;color:var(--link);
+}
+.helpGroup details[open] summary:after {background:var(--mexa);color:white}
+.helpGroup details p {margin:0;padding:0 18px 22px 14px;font-size:16px;max-width:72ch}
+.helpEmpty {padding:28px;background:var(--fog);border-radius:20px}
+@media(max-height:660px) {
+  .helpTools {position:static}
+}
+@media(max-width:900px) {
+  .helpLayout {grid-template-columns:minmax(0,1fr);gap:28px}
+  .helpTools {display:contents}
+  .helpAnswers {grid-row:2}
+  .helpLinks {margin:0}
+  .helpGroup summary {padding:16px 6px;font-size:15px}
+  .helpGroup h2 {gap:10px}
+}

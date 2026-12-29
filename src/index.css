@@ -146,15 +146,13 @@ nav div:last-child a {
   font-size: 14px
 }
 
-.secondary,
-.controls>button {
+.secondary {
   background: #ffffff0d;
   color: white;
   border: 1px solid #ffffff6b
 }
 
-.secondary:hover,
-.controls>button:hover {
+.secondary:hover {
   background: white;
   color: var(--ink)
 }
@@ -310,10 +308,18 @@ p {
 }
 
 .controls>button {
+  background: white;
+  color: var(--ink);
+  border: 1px solid white;
   width: 44px;
   height: 44px;
   border-radius: 50%;
   font-size: 19px
+}
+
+.controls>button:hover {
+  background: var(--ink);
+  color: white
 }
 
 .ticks {
@@ -963,15 +969,22 @@ footer {
 }
 
 /* MEXA wordmark colors */
-header nav div:last-child a, .primary, .homeSolutions .more {
+header nav div:last-child a,
+body :is(.primary, .secondary, .more, .toggle,
+  .teamChoices button, .photoControls button, .gallery-view button.float-end,
+  .roiActions button, .resetEstimate, .copyTools button, .footerBase button,
+  [role=status] button) {
   background:var(--mexa);
   color:white;
+  border-color:transparent;
+  font-weight:630;
+  &:hover {filter:brightness(.92)}
+  & i {color:inherit}
 }
-header nav div:last-child a:hover, .primary:hover, .homeSolutions .more:hover {
-  background:var(--brand-blue);
-  color:white;
+body :is(.toggle, .resetEstimate, .copyTools button, .footerBase button, [role=status] button) {
+  padding:8px 14px;
+  border-radius:40px;
 }
-.homeSolutions .more i {color:inherit}
 .hero em, .contactLead em {color:#ff766c}
 @media (forced-colors:none) {
   :is(.solutionIntro,.roiHeader,.storyTitle,.legal) h1, .homeSolutions h2 {
