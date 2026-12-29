@@ -117,7 +117,7 @@ export default function ContactUs(){
       <div className="row g-4">{resources.map(([id,title,body,label,url])=>
         <div key={id} className="col-md-4"><Link href={url}>
           <div><Photo id={id} loading="lazy" alt=""/></div>
-          <h3>{title}</h3><p>{body}</p><span>{label} <i className="bi bi-arrow-up-right"/></span>
+          <h3>{title}</h3><p>{body}</p><span className="primary">{label} <i className="bi bi-arrow-up-right"/></span>
         </Link></div>)}</div>
       <MapView/>
       <div className="contactQuestions">
