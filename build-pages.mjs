@@ -1,6 +1,6 @@
 ﻿import { build } from 'vite'
 import { copyFile, mkdir } from 'node:fs/promises'
-import {routes} from './src/routes.js'
+import {routes} from './src/routes/routes.js'
 
 process.env.VITE_SITE_PATH = '/axion-demo/'
 await build({base: process.env.VITE_SITE_PATH})

@@ -1,0 +1,141 @@
+.conveyor {
+  border-top: 1px solid var(--line);
+  --line-surface: #eff4f9;
+}
+.lineHeader, .lineControls, .lineControls label, .lineInfo, .lineSteps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lineHeader {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+.lineHeader h2 { margin: 0; max-width: 20ch }
+.lineControls, .lineSteps { font-size: 14px }
+.lineControls button, .lineControls select, .lineSteps button {
+  background: white;
+  color: var(--ink);
+  border: 1px solid #c3d1e0;
+  border-radius: 24px;
+  min-height: 44px;
+  min-width: 44px;
+  font: inherit;
+  font-weight: 600;
+}
+.lineControls button:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--ink);
+  color: white;
+  min-width: 106px;
+  border: none;
+}
+.lineControls button:first-child i { font-size: 19px }
+.lineControls label { margin: 0 0 0 8px; font-size: inherit }
+.lineControls select { padding: 0 10px; cursor: pointer }
+.lineControls button:hover, .lineSteps button:enabled:hover { background: var(--brand-blue); color: white }
+.lineSteps button:disabled { opacity: .4 }
+.linePanel {
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--line-surface);
+  border: 1px solid var(--line);
+}
+.lineViewport { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #9baec5 transparent; container-type: inline-size }
+.lineDiagram { container-type: inline-size }
+@container (max-width: 1019px) {
+  .lineDiagram { width: 150% }
+}
+@container (max-width: 719px) {
+  .lineDiagram { width: 200% }
+}
+@container (max-width: 519px) {
+  .lineDiagram { width: 300%; min-width: 816px }
+}
+.factory { display: block; width: 100%; height: auto }
+.factory [data-pass] { transition: opacity .18s ease }
+.flowArrows {
+  animation: lineFlow var(--flow-time) ease-in-out infinite;
+  animation-play-state: paused;
+}
+.conveyor[data-running="true"] .flowArrows { animation-play-state: running }
+@keyframes lineFlow {
+  0%, 100% { opacity: 0; transform: translateX(-12px) }
+  25%, 75% { opacity: 1 }
+  99% { opacity: 0; transform: translateX(12px) }
+}
+.lineStages { display: grid; grid-template-columns: repeat(6, 1fr); background: white }
+.lineStages button {
+  position: relative;
+  text-align: left;
+  padding: 15px clamp(14px, 1.4vw, 24px) 20px;
+  border-top: 3px solid transparent;
+  font: 700 16px/1.3 "Manrope Variable", sans-serif;
+  letter-spacing: -.025em;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background .25s, border-color .25s;
+}
+.lineStages button + button { border-left: 1px solid var(--line) }
+@container (max-width: 940px) {
+  .lineStages button { font-size: 14px; padding-inline: 10px }
+}
+.lineStages button::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 25cqw;
+}
+.lineStages button[aria-pressed="true"] {
+  background: #eff2ff;
+  color: var(--brand-blue);
+  border-top-color: var(--brand-blue);
+}
+.lineStages button[aria-pressed="false"] { transition: none }
+.lineStages button:focus-visible { outline-offset: -4px }
+.lineNumber {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  align-items: center;
+  color: #536885;
+  font: 600 12px "Inter Variable", sans-serif;
+}
+.lineLamp { width: 8px; height: 8px; background: #9bafc3; border-radius: 50% }
+.lineStages [aria-pressed="true"] .lineLamp { background: var(--brand-red) }
+.lineInfo {
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  min-height: 82px;
+}
+.lineInfo strong { margin-right: 10px }
+.lineCount { display: none }
+@media (max-width: 740px) {
+  .conveyor { scroll-margin-top: 72px; padding-block: 36px }
+  .lineViewport { scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain }
+  .lineStages button { scroll-snap-align: start; padding: 10px 12px 12px; gap: 5px; font-size: 14px }
+  .lineInfo { flex-direction: column; align-items: stretch; padding: 14px; gap: 8px; min-height: 0; line-height: 1.45 }
+  .lineInfo > div:first-child { min-height: 3lh }
+  .lineInfo strong { display: none }
+  .lineSteps { gap: 6px }
+  .lineCount { display: block; margin-right: auto; font-size: 12px; font-weight: 650; color: #536885 }
+  .lineHeader { margin-bottom: 14px; gap: 14px }
+  .lineHeader h2 { font-size: clamp(26px, 7.5vw, 34px); max-width: 100% }
+  .lineControls { width: 100%; flex-wrap: wrap; font-size: 13px; gap: 6px }
+  .lineControls label { margin-left: auto; gap: 6px }
+  .lineControls select { padding: 0 5px }
+  .lineControls button:first-child { min-width: 86px }
+  .linePanel { border-radius: 16px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flowArrows { animation: none }
+  .factory [data-pass], .lineStages button { transition: none }
+}

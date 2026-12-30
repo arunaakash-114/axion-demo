@@ -13,4 +13,6 @@ Run `npm ci` and then `npm run dev`. Open the local URL printed by Vite.
 - Run `npm run preview` to preview the build locally.
 - Configure your host to serve `index.html` for application routes.
 
-The contact form opens an email draft. Update the placeholder email in `src/contact.js` before launch.
+The contact form opens an email draft. Update the placeholder email in `src/pages/ContactUs/contact.js` before launch.
+
+See [Editing pages](src/pages/README.md) for the folder structure and content files.

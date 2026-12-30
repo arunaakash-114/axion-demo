@@ -1,5 +1,7 @@
 ﻿import { build } from 'vite'
 
+import { relative } from 'node:path'
+
 // Serve the working single-script build directly on local page requests.
 export function startupFallback() {
   let pending
@@ -22,8 +24,9 @@ export function startupFallback() {
   return {
     name: 'axion-startup-fallback',
     apply: 'serve',
-    handleHotUpdate({server}) {
+    handleHotUpdate({server, file}) {
       pending = undefined
+      server.config.logger.info(`[vite] page reload ${relative(server.config.root, file)}`, { timestamp: true })
       server.ws.send({type:'full-reload'})
       return []
     },

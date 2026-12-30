@@ -1,0 +1,50 @@
+﻿.teamStory{border-top:1px solid var(--line)}
+.teamImage,.sceneGrid a,.projectInvite{isolation:isolate;position:relative;overflow:hidden;border-radius:26px;background:var(--ink);color:white}
+.teamImage{aspect-ratio:1.22}
+.teamImage img,.sceneGrid img,.projectInvite img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.teamImage span,.sceneGrid i{position:absolute;top:22px;right:22px;border-radius:40px;background:#102b4ec9;padding:8px 16px;font-size:13px;font-variant-numeric:tabular-nums}
+.teamChoices{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 30px}
+.teamChoices button{font-size:13px;padding:10px 14px;border-radius:40px;border:1px solid var(--line)}
+.teamChoices button[aria-pressed=true]{box-shadow:0 0 0 2px white,0 0 0 4px var(--brand-blue)}
+.teamDetail p{font-size:16px}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .teamContent.reveal:not(.entered):not(:focus-within) { opacity: 0 }
+  .teamContent.reveal.entered { animation: none }
+  .teamContent.entered > * { animation: rise .65s var(--ease-out) backwards }
+  .teamContent.entered > h2 { animation-delay: 80ms }
+  .teamContent.entered > .teamChoices { animation-delay: 160ms }
+  .teamContent.entered > [aria-live] { animation-delay: 240ms }
+}
+.sceneGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.sceneGrid a{display:flex;align-items:end;min-height:265px;padding:30px}
+.sceneGrid a:first-child{grid-row:span 2}
+.sceneGrid a:first-child h3{font-size:clamp(30px,3vw,50px)}
+.sceneGrid a:after,.projectInvite:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,#091d3938 24%,#091d39f7 95%)}
+.sceneGrid i{background:white;color:var(--ink);padding:9px 14px;font-size:17px}
+.sceneGrid p{font-size:16px;color:#f2f5fb;margin:0;max-width:480px;font-weight:400}
+.sceneGrid a:hover i{background:var(--accent)}
+.projectInvite{padding:clamp(28px,6vw,90px)}
+.projectInvite:after{background:linear-gradient(90deg,#091d39f7,#091d39ba 50%,#091d3922)}
+.projectInvite>div{max-width:560px}
+.projectInvite p,.projectInvite small{color:#f2f5fb}
+@media(max-width:991px){
+  .teamImage{aspect-ratio:1.8}
+  .sceneGrid{grid-template-columns:1fr}
+  .sceneGrid a,.sceneGrid a:first-child{min-height:320px;padding:24px;grid-row:auto}
+  .sceneGrid a:after{background:linear-gradient(transparent,#091d39bd 55%,#091d39fa)}
+  .projectInvite:after{background:#091d39bd}
+}
+@media(prefers-reduced-motion:no-preference){
+  .teamImage img{animation:focusIn .7s ease-out}
+  .teamDetail{animation:rise .4s ease-out}
+  .sceneGrid img{transition:transform .65s ease}
+  .sceneGrid a:hover img{transform:scale(1.055)}
+}
+
+.returnVisual {position:relative;overflow:hidden;border-radius:24px}
+.returnVisual img {display:block;width:100%}
+.returnVisual .coverMotion {background:linear-gradient(transparent 28%,#091d39aa)}
+.projectInvite .coverMotion {z-index:-1;mask-image:linear-gradient(90deg,transparent 32%,black 75%)}
+@media(max-width:991px){
+  .projectInvite .coverMotion {opacity:.48;mask-image:linear-gradient(110deg,transparent 28%,black)}
+}

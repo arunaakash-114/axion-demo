@@ -1,35 +1,34 @@
-import {useMotion} from './useMotion'
-import './motion.css'
-import FurtherReading from './FurtherReading'
-import {Link, Logo} from './navigation'
-import { sitePath } from './sitePaths'
-import PrivacyPolicy from './pages/PrivacyPolicy'
-import TermsConditions from './pages/TermsConditions'
-import Footer from './Footer'
-import { ProjectInvite } from './HomeSections'
-import Guide from './Guide'
-import { useState, useEffect } from 'react'
-import { solutions } from './catalog'
-import Home from './pages/Home'
-import AboutUs from './pages/AboutUs'
-import Solutions from './pages/Solutions'
-import HelpCenter from './pages/HelpCenter'
-import Gallery from './pages/Gallery'
-import Blogs, { BlogArticle } from './pages/Blogs'
-import {menu,routes} from './routes'
-import SiteMap from './pages/SiteMap'
-import GettingStarted from './pages/GettingStarted'
-import './experience.css'
-import './kinetics.css'
-import ContactUs from './pages/ContactUs'
-import MaintenanceMonitoring from './pages/MaintenanceMonitoring'
-import ProductionMonitoring from './pages/ProductionMonitoring'
-import ProgramTransfer from './pages/ProgramTransfer'
-import EnergyMonitoring from './pages/EnergyMonitoring'
-import Downtime from './pages/Downtime'
-import SmartOperatorDashboard from './pages/SmartOperatorDashboard'
-import MobileApplications from './pages/MobileApplications'
-import ROICalculator from './pages/ROICalculator'
+import {useMotion} from './hooks/useMotion.js'
+import './styles/motion.css'
+import FurtherReading from './components/FurtherReading/FurtherReading.jsx'
+import Header from './components/common/Header/Header'
+import { sitePath } from './routes/sitePaths.js'
+import PrivacyPolicy from './pages/PrivacyPolicy/PrivacyPolicy'
+import TermsConditions from './pages/TermsConditions/TermsConditions'
+import Footer from './components/common/Footer/Footer'
+import { ProjectInvite } from './pages/Home/HomeSections'
+import Guide from './components/Guide/Guide.jsx'
+import Home from './pages/Home/Home'
+import DowntimeStory from './pages/Home/DowntimeStory'
+import AboutUs from './pages/AboutUs/AboutUs'
+import Solutions from './pages/Solutions/Solutions'
+import HelpCenter from './pages/HelpCenter/HelpCenter'
+import Gallery from './pages/Gallery/Gallery'
+import Blogs, { BlogArticle } from './pages/Blogs/Blogs'
+import { routes } from './routes/routes.js'
+import SiteMap from './pages/SiteMap/SiteMap'
+import GettingStarted from './pages/GettingStarted/GettingStarted'
+import './styles/experience.css'
+import './styles/kinetics.css'
+import ContactUs from './pages/ContactUs/ContactUs'
+import MaintenanceMonitoring from './pages/Solutions/MaintenanceMonitoring/MaintenanceMonitoring'
+import ProductionMonitoring from './pages/Solutions/ProductionMonitoring/ProductionMonitoring'
+import ProgramTransfer from './pages/Solutions/ProgramTransfer/ProgramTransfer'
+import EnergyMonitoring from './pages/Solutions/EnergyMonitoring/EnergyMonitoring'
+import Downtime from './pages/Solutions/Downtime/Downtime'
+import SmartOperatorDashboard from './pages/Solutions/SmartOperatorDashboard/SmartOperatorDashboard'
+import MobileApplications from './pages/Solutions/MobileApplications/MobileApplications'
+import ROICalculator from './pages/Solutions/ROICalculator/ROICalculator'
 
 const pages = {
   '/':Home, '/about-us':AboutUs, '/solutions':Solutions, '/help-center':HelpCenter,
@@ -51,41 +50,16 @@ const CurrentPage = route?.sections ? BlogArticle : pages[path]
 document.title = (route?.title ?? 'Page missing') + ' | STM MEXA'
 
 export default function App(){
-  const [open,setOpen] = useState(false)
-  const [mobile,setMobile] = useState(false)
   useMotion()
-  useEffect(()=>{
-    function close(e){
-      if(e.key==='Escape' || (e.type==='click' && !e.target.closest('header'))){
-        setOpen(false)
-        setMobile(false)
-      }
-    }
-    document.addEventListener('click',close)
-    document.addEventListener('keydown',close)
-    return ()=>{
-      document.removeEventListener('click',close)
-      document.removeEventListener('keydown',close)
-    }
-  },[])
   return <>
-    <a className="skipPage" href="#main">Skip to content</a>
-    <header><div className="bar">
-      <Logo/>
-      <button className="toggle" aria-expanded={mobile} onClick={()=>setMobile(!mobile)}>{mobile?"Close ×":"Menu ☰"}</button>
-      <nav className={mobile?'visible':''}>
-        {menu.map(({title,url})=><div key={url} className={path===url || path.startsWith(url+'/')?'active':''}>
-          <Link href={url} aria-current={path===url?"page":undefined}>{title}{url==="/contact-us" && <i className="bi bi-arrow-up-right ms-2"/>}</Link>
-          {url==='/solutions' && <>
-            <button aria-label="Toggle solutions" aria-expanded={open} onClick={()=>setOpen(!open)}><i className="bi bi-chevron-down"/></button>
-            {open && <aside>{solutions.map(s=><Link key={s.url} href={s.url}>{s.title}</Link>)}</aside>}
-          </>}
-        </div>)}
-      </nav>
-    </div></header>
-    <main id="main" tabIndex={-1} className={"page-"+(path.slice(1).split("/").pop() || "home")}>{CurrentPage?<CurrentPage post={route}/>:<SiteMap missing/>}<FurtherReading page={route?.title}/><Guide page={route?.title}/>{CurrentPage===Home && <ProjectInvite/>}</main>
+    <Header path={path} />
+    <main id="main" tabIndex={-1} className={"page-"+(path.slice(1).split("/").pop() || "home")}>
+      {CurrentPage ? <CurrentPage post={route} /> : <SiteMap missing />}
+      <FurtherReading page={route?.title} />
+      {CurrentPage === Home && <DowntimeStory />}
+      <Guide page={route?.title} />
+      {CurrentPage === Home && <ProjectInvite />}
+    </main>
     <Footer/>
   </>
 }
-
-
