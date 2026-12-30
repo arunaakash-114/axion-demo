@@ -1,0 +1,146 @@
+.axaWidget { pointer-events: auto; position: relative; height: 88px }
+.axaLauncher {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  color: white;
+}
+.axaLauncher img {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px #102b4e33);
+}
+.axaLauncher span {
+  position: relative;
+  margin-top: -8px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--mexa);
+  color: white;
+  font: 750 12px/1.2 "Manrope Variable", sans-serif;
+  box-shadow: 0 3px 10px #102b4e33;
+}
+.axaChat {
+  position: fixed;
+  inset: auto max(12px, 2vw) max(14px, env(safe-area-inset-bottom)) auto;
+  margin: 0;
+  padding: 0;
+  width: min(400px, 100vw - 24px);
+  max-width: none;
+  max-height: none;
+  color: var(--ink);
+  background: white;
+  border: none;
+  border-radius: 24px;
+  box-shadow: 0 18px 72px #061b4055;
+  font-size: 14px;
+}
+.axaChat::backdrop { background: #071d3936 }
+body:has(.axaChat[open]) { overflow: hidden }
+.axaPanel { height: min(640px, 100dvh - 36px); display: flex; flex-direction: column }
+.axaHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(115deg, var(--ink), var(--brand-blue));
+  color: white;
+  padding: 16px;
+}
+.axaHeader img { width: 52px; height: 52px; object-fit: contain }
+.axaHeader strong { display: block; font: 760 21px/1.25 "Manrope Variable", sans-serif }
+.axaHeader span { font-size: 12px; color: #dce6ff }
+.axaHeader button, .axaFooter form button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff1c;
+  color: white;
+  margin-left: auto;
+  flex: none;
+}
+.axaHeader button:hover { background: #ffffff38 }
+.axaLog {
+  position: relative;
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--fog);
+  overflow-wrap: anywhere;
+}
+.axaReply, .axaQuestion {
+  padding: 12px 15px;
+  width: fit-content;
+  max-width: 92%;
+  background: white;
+  border-radius: 17px 17px 17px 4px;
+  box-shadow: 0 2px 6px #102b4e0a;
+}
+.axaReply a { text-decoration: underline; color: var(--brand-blue) }
+.axaQuestion {
+  margin: 14px 0 10px auto;
+  background: var(--brand-blue);
+  color: white;
+  border-radius: 17px 17px 4px;
+}
+.axaSuggestions { display: grid; gap: 8px; padding-top: 14px }
+.axaSuggestions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  border: 1px solid #c8d4e9;
+  border-radius: 14px;
+  background: white;
+  color: var(--brand-blue);
+}
+.axaSuggestions button:hover { border-color: var(--brand-blue); background: #e7ecff }
+.axaSuggestions i { color: var(--brand-red); font-size: 11px }
+.axaFooter { padding: 12px 14px; border-top: 1px solid var(--line) }
+.axaBrowse { color: var(--brand-blue); padding: 0 4px 10px; font-size: 13px }
+.axaFooter form {
+  display: flex;
+  align-items: center;
+  border: 1px solid #c8d4e9;
+  border-radius: 30px;
+  padding: 4px;
+}
+.axaFooter form:focus-within { border-color: var(--brand-blue) }
+.axaFooter form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  padding: 8px 10px;
+  font-size: 16px;
+  margin: 0;
+}
+.axaFooter form button { background: var(--mexa) }
+.axaFooter form button:disabled { background: #dce4f0; color: #637594 }
+@media (max-width: 700px) {
+  .axaLauncher img { width: 60px; height: 60px }
+  .axaWidget { height: 74px }
+  .axaPanel { height: min(610px, 100dvh - 36px) }
+}
+@media (max-height: 480px) {
+  .axaHeader, .axaFooter { padding-block: 5px }
+  .axaHeader img { width: 38px; height: 38px }
+  .axaHeader span { display: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .axaLauncher img { animation: axaHello 2s ease-in-out 2 }
+  .axaChat[open], .axaExchange { animation: rise .28s ease-out }
+}
+@keyframes axaHello { 50% { transform: translateY(-5px) rotate(-4deg) } }

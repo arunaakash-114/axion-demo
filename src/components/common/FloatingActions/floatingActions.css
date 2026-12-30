@@ -1,0 +1,68 @@
+.floatingActions {
+  position: fixed;
+  z-index: 9;
+  right: max(clamp(12px, 1.75vw, 32px), env(safe-area-inset-right));
+  bottom: calc(clamp(18px, 3vw, 36px) + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 14px;
+  pointer-events: none;
+}
+.floatingActions > :is(a, button) {
+  pointer-events: auto;
+  position: relative;
+  width: clamp(46px, 4vw, 56px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  box-shadow: 0 4px 16px #071d3933;
+}
+.whatsappAction, .whatsappAction:hover {
+  background: #108851;
+  color: white;
+  font-size: clamp(25px, 2.1vw, 30px);
+}
+.scrollAction {
+  background: white;
+  color: var(--ink);
+  font-size: 22px;
+}
+.scrollAction svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: #ffdedb;
+  stroke-width: 3;
+}
+.scrollAction circle:last-child {
+  stroke: #ff7068;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.scrollAction[data-direction="top"] i { transform: rotate(180deg) }
+.floatingActions > :focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 4px }
+@media (prefers-reduced-motion: no-preference) {
+  .floatingActions > :hover { transform: translateY(-3px) }
+  .scrollAction::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid var(--accent);
+    animation: scrollRipple 2.4s ease-out infinite;
+    pointer-events: none;
+  }
+}
+@keyframes scrollRipple {
+  from { transform: scale(1); opacity: .65 }
+  85%, to { transform: scale(1.38); opacity: 0 }
+}
+@media (max-width: 760px) {
+  .siteFooter .footerBase { padding-right: 50px }
+}
+@media print {
+  .floatingActions { display: none }
+}

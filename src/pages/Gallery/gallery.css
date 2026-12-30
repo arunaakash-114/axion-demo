@@ -1,6 +1,203 @@
-.page-gallery .gallery {
-  color:var(--ink);
-  font-weight:700;
-  letter-spacing:-.025em;
+.galleryHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  margin-inline: var(--edge);
+  background: var(--ink);
+  color: white;
 }
-.page-gallery .gallery:is(:hover,:focus-visible){color:var(--brand-blue)}
+.galleryHero > img, .galleryHero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  z-index: -2;
+  opacity: 0;
+}
+.galleryHero img[data-active="true"] { opacity: 1 }
+.galleryHero::after {
+  content: "";
+  opacity: 1;
+  z-index: -1;
+  background: linear-gradient(90deg, #071d39ed, #0d284d33 68%), linear-gradient(0deg, #04132bbb, transparent 45%);
+}
+.galleryHero .wrap {
+  min-height: clamp(320px, 30vw, 460px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding-bottom: 20px;
+}
+.galleryHero small { color: white }
+.galleryHero h1 { font-size: clamp(64px, 8vw, 122px); margin: 0 }
+.highlightBar, .highlightDots, .galleryToolbar, .galleryToolbar [role="group"],
+.galleryCaption, .viewerHeader { display: flex; align-items: center; justify-content: space-between }
+.highlightBar { position: absolute; inset: auto 0 20px; font-size: 14px; font-weight: 550 }
+.highlightDots button { width: 45px; height: 44px; display: grid; place-items: center; color: white }
+.highlightDots button[aria-pressed]::after { content: ""; width: 88%; height: 3px; background: #ffffff70 }
+.highlightDots button[aria-pressed="true"]::after { background: var(--accent) }
+.highlightDots i { font-size: 20px }
+.photoCollection { padding-top: clamp(28px, 3vw, 52px) }
+.galleryToolbar { gap: 12px; margin-bottom: 28px }
+.galleryToolbar [role="group"] { gap: 6px; flex-wrap: wrap }
+.galleryToolbar button {
+  padding: 11px 20px;
+  background: var(--fog);
+  border-radius: 40px;
+  font-size: 14px;
+}
+.galleryToolbar button:hover { background: #dce6f6 }
+.galleryToolbar button[aria-pressed="true"] { background: var(--ink); color: white }
+.galleryToolbar [role="status"] { font-size: 14px; color: #465873; white-space: nowrap }
+@media (min-width: 1051px) {
+  .galleryToolbar { border-bottom: 1px solid var(--line) }
+  .galleryToolbar [role="group"] { gap: clamp(28px, 3vw, 48px) }
+  .galleryToolbar button,
+  .galleryToolbar button:hover,
+  .galleryToolbar button[aria-pressed="true"] {
+    position: relative;
+    padding: 10px 0 17px;
+    background: transparent;
+    border-radius: 0;
+    color: #536581;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .galleryToolbar button:is(:hover, [aria-pressed="true"]) { color: var(--brand-blue) }
+  .galleryToolbar button::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 3px;
+    background: var(--brand-blue);
+    transform: scaleX(0);
+  }
+  .galleryToolbar button[aria-pressed="true"]::after { transform: scaleX(1) }
+  .galleryToolbar [role="status"] { padding-bottom: 7px }
+}
+@media (min-width: 1051px) and (prefers-reduced-motion: no-preference) {
+  .galleryToolbar button::after { transition: transform .24s ease }
+}
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 26px);
+}
+.galleryGrid .gallery {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--ink);
+  color: white;
+  aspect-ratio: 1.18;
+  font: 700 clamp(17px, 1.5vw, 23px)/1.2 "Manrope Variable", sans-serif;
+  letter-spacing: -.025em;
+}
+.galleryGrid .gallery img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  margin: 0;
+}
+.galleryCaption {
+  position: absolute;
+  inset: 0;
+  align-items: flex-end;
+  padding: clamp(16px, 1.6vw, 28px);
+  gap: 10px;
+  background: linear-gradient(0deg, #061931f5, #0b203b70 28%, transparent 62%);
+}
+.galleryCaption span { padding-bottom: 6px }
+.galleryCaption i, .viewerHeader button, .gallery-view .photoControls button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff7a;
+  background: #0c25496b;
+  color: white;
+  font-size: 16px;
+}
+.gallery:is(:hover,:focus-visible) .galleryCaption i, .gallery-view button:hover {
+  background: white;
+  color: var(--ink);
+}
+body:has(.gallery-view[open]) { overflow: hidden }
+.page-gallery .gallery-view {
+  width: min(94vw, 1120px);
+  max-height: 94dvh;
+  padding: 0;
+  color: white;
+  background: #091c34;
+  overscroll-behavior: contain;
+}
+.viewerBody { padding: 16px clamp(14px, 2vw, 30px); display: grid; gap: 14px; grid-template-columns: minmax(0,1fr) }
+.viewerHeader { gap: 16px }
+.viewerHeader h3 { margin: 0; font-size: clamp(18px, 2vw, 26px) }
+.page-gallery .gallery-view .viewerImage img {
+  height: min(62dvh, 690px);
+  max-height: none;
+  background: transparent;
+  object-fit: contain;
+  margin: 0;
+}
+.viewerImage { overflow: hidden; background: #051325; border-radius: 12px; touch-action: pan-y pinch-zoom }
+.viewerStrip { display: flex; position: relative; gap: 8px; overflow-x: auto; scrollbar-width: none }
+.viewerStrip button { flex: 0 0 70px; padding: 2px; border-radius: 9px; border: 2px solid transparent; opacity: .62 }
+.viewerStrip button:is(:hover,:focus-visible,[aria-pressed="true"]) { opacity: 1; border-color: var(--accent); background: none }
+.page-gallery .gallery-view .viewerStrip img { display: block; height: 44px; margin: 0; object-fit: cover; border-radius: 5px; animation: none }
+.gallery-view .photoControls { justify-content: center; gap: 22px; font-size: 14px; font-variant-numeric: tabular-nums }
+.gallery-view .photoControls span { text-align: center; min-width: 64px }
+@media (max-width: 940px) {
+  .galleryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .galleryToolbar button { padding-inline: 14px }
+}
+@media (max-width: 680px) {
+  .galleryHero { border-radius: 20px }
+  .galleryHero .wrap { width: 88%; min-height: 275px }
+  .highlightBar { bottom: 10px; font-size: 12px; text-align: right }
+  .highlightDots button { width: 28px }
+  .galleryToolbar { display: block; margin-bottom: 16px }
+  .galleryToolbar [role="group"] { display: grid; grid-template-columns: repeat(2,1fr) }
+  .galleryToolbar button { padding-inline: 6px }
+  .galleryToolbar [role="status"] { display: block; margin-top: 14px; font-size: 13px }
+  .page-gallery .gallery-view .viewerImage img { height: min(52dvh, 80vw) }
+}
+@media (max-width: 540px) {
+  .galleryGrid { grid-template-columns: 1fr }
+  .galleryGrid .gallery { aspect-ratio: 1.38; font-size: 19px }
+}
+@media (max-height: 620px) {
+  .viewerStrip { display: none }
+  .viewerBody { padding-block: 8px; gap: 6px }
+  .page-gallery .gallery-view .viewerImage img { height: calc(90dvh - 118px) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .galleryHero img { transition: opacity .85s ease }
+  .galleryHero img[data-active="true"] { animation: galleryPan 7s ease-out both }
+  .galleryHero[data-playing="false"] img { animation-play-state: paused }
+  .galleryHero h1, .highlightBar span { animation: rise .65s ease-out both }
+  .galleryGrid .gallery:is(:hover,:focus-visible) img { transform: scale(1.09) }
+  .galleryCaption span { transition: transform .4s ease }
+  .gallery:is(:hover,:focus-visible) .galleryCaption span { transform: translateY(-5px) }
+  .page-gallery .galleryGrid .gallery.entered { animation: galleryReveal .68s cubic-bezier(.2,.7,.3,1) backwards }
+  .gallery-view .viewerImage img { animation: gallerySlide .36s ease-out both }
+  .gallery-view[data-direction="prev"] { --gallery-offset: -6% }
+}
+@media (min-width: 941px) and (prefers-reduced-motion: no-preference) {
+  .page-gallery .galleryGrid .gallery.entered:nth-child(3n+2) { animation-delay: 75ms }
+  .page-gallery .galleryGrid .gallery.entered:nth-child(3n) { animation-delay: 150ms }
+}
+@keyframes galleryPan { from { transform: scale(1.02) } to { transform: scale(1.1) } }
+@keyframes galleryReveal { from { opacity: 0; transform: translateY(26px); clip-path: inset(12% 0 0 round 20px) } }
+@keyframes gallerySlide { from { opacity: .25; transform: translateX(var(--gallery-offset, 6%)) } }

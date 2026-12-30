@@ -44,7 +44,6 @@ export default function Footer(){
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
         </div>
-        <button onClick={()=>window.scrollTo(0,0)}>Back to top <i className="bi bi-arrow-up"/></button>
       </div>
     </div>
   </footer>

@@ -16,7 +16,7 @@ Open the folder with the page name. For example, to change the Downtime page, op
 | Privacy and terms sections | `PrivacyPolicy/content.jsx` and `TermsConditions/content.jsx`. Keep the paragraph and link tags. |
 | Page styles | The local CSS file when present. Shared styles include `src/styles/global.css` and `src/components/common/Layout/solutions.css`. |
 
-To add a gallery photo, copy one object in the items list, separate the objects with a comma, and change its id and title. Use a unique photo id.
+To add a gallery photo, save the image as `public/photos/ID.jpg` using a unique number for ID. Copy an entry in `Gallery/content.js` and update its id, title and category. The filters come from the categories. Edit `featuredIds` to change the rotating header photos.
 
 ## Shared code
 

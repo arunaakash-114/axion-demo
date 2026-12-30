@@ -6,6 +6,7 @@ import { sitePath } from './routes/sitePaths.js'
 import PrivacyPolicy from './pages/PrivacyPolicy/PrivacyPolicy'
 import TermsConditions from './pages/TermsConditions/TermsConditions'
 import Footer from './components/common/Footer/Footer'
+import FloatingActions from './components/common/FloatingActions/FloatingActions.jsx'
 import { ProjectInvite } from './pages/Home/HomeSections'
 import Guide from './components/Guide/Guide.jsx'
 import Home from './pages/Home/Home'
@@ -13,6 +14,7 @@ import DowntimeStory from './pages/Home/DowntimeStory'
 import AboutUs from './pages/AboutUs/AboutUs'
 import Solutions from './pages/Solutions/Solutions'
 import HelpCenter from './pages/HelpCenter/HelpCenter'
+import AxaChat from './pages/HelpCenter/AxaChat.jsx'
 import Gallery from './pages/Gallery/Gallery'
 import Blogs, { BlogArticle } from './pages/Blogs/Blogs'
 import { routes } from './routes/routes.js'
@@ -61,5 +63,8 @@ export default function App(){
       {CurrentPage === Home && <ProjectInvite />}
     </main>
     <Footer/>
+    <FloatingActions>
+      <AxaChat />
+    </FloatingActions>
   </>
 }
