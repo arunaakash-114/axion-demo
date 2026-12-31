@@ -1,9 +1,11 @@
 import { Link } from '../../components/common/Navigation/navigation.jsx'
 import { Page } from '../../components/common/Layout/Layout.jsx'
+import MonitoringPreview from './MonitoringPreview.jsx'
 
 export default function SolutionPage({ solution }) {
   return <Page title={solution.name} intro={solution.description}>
     {solution.overview.map(line=><p key={line}>{line}</p>)}
+    <MonitoringPreview url={solution.url} />
     {solution.features.length>0 && <>
       <h2 className="mt-5">Key features</h2>
       <ul className="list-unstyled">
