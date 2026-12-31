@@ -55,8 +55,12 @@ await p.screenshot({path:'home-'+width+'.png',fullPage:true})
 }
 await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
 if(width<=1050)await p.click('.toggle')
-await p.click('[aria-label="Toggle solutions"]')
-assert.equal(await p.locator('aside a').count(),8)
+await p.click('[aria-controls="panel-Solutions"]')
+assert.equal(await p.locator('#panel-Solutions section a').count(),8)
+await p.keyboard.press('Escape')
+await p.click('[aria-controls="panel-Resources"]')
+assert.equal(await p.locator('#panel-Resources section a').count(),5)
+await p.keyboard.press('Escape')
 }
 if(url==='/getting-started'){
   await p.locator('.pilotTask input').first().check()

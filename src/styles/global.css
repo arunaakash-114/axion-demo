@@ -1,4 +1,4 @@
-﻿@import '@fontsource-variable/manrope/index.css';
+@import '@fontsource-variable/manrope/index.css';
 @import '@fontsource-variable/inter/index.css';
 
 :root {
@@ -59,7 +59,7 @@ nav,
 
 .primary,
 .secondary,
-nav div:last-child a,
+nav > div:last-child > a,
 .more {
   display: inline-flex;
   align-items: center;
@@ -72,7 +72,7 @@ nav div:last-child a,
   font-weight: 630
 }
 
-nav div:last-child a {
+nav > div:last-child > a {
   gap: 4px;
   padding: 12px 22px;
   margin-left: 2vw;
@@ -98,7 +98,7 @@ nav div:last-child a {
   transform: translateY(-3px)
 }
 
-nav div:last-child a:hover,
+nav > div:last-child > a:hover,
 .more:hover {
   background: var(--accent);
   color: var(--ink)
@@ -861,7 +861,7 @@ footer {
 }
 
 /* MEXA wordmark colors */
-header nav div:last-child a,
+header nav > div:last-child > a,
 body :is(.primary, .secondary, .more, .toggle,
   .teamChoices button, .photoControls button, .gallery-view button.float-end,
   .roiActions button, .resetEstimate, .copyTools button, .footerBase button,

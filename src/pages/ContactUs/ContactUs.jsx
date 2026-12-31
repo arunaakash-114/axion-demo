@@ -1,7 +1,7 @@
 import './contact.css'
 import { topics, resources, copy } from './content'
 import {Words} from '../../animations/Kinetics.jsx'
-import {useState} from 'react'
+import {useEffect,useState} from 'react'
 import {Link} from '../../components/common/Navigation/navigation.jsx'
 import {Photo} from '../../components/common/Layout/Layout.jsx'
 import {contact} from './contact'
@@ -25,6 +25,13 @@ function CopyButton({label,text}){
 
 function Enquiry(){
   const [topic,setTopic]=useState(location.hash==='#demo'?1:0)
+  useEffect(()=>{
+    function selectDemo(){
+      if(location.hash==='#demo') setTopic(1)
+    }
+    window.addEventListener('hashchange',selectDemo)
+    return ()=>window.removeEventListener('hashchange',selectDemo)
+  },[])
   const [message,setMessage]=useState('')
   const [draft,setDraft]=useState('')
   const [subject,,,hint]=topics[topic]
