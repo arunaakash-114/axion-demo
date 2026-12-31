@@ -47,7 +47,9 @@ function Panel({name,path}) {
         <strong>{isSolutions?'See MEXA in action':'Connect your first machine'}</strong>
         <span>{isSolutions?'Request a Demo':'Plan your pilot'} <i className="bi bi-arrow-up-right"/></span>
       </Link>
-      {isSolutions && <Link className="megaAll" href="/solutions">All solutions</Link>}
+      {isSolutions && <div className="megaFooter">
+        <Link className="megaAll" href="/solutions">All solutions <i className="bi bi-arrow-right" aria-hidden="true"/></Link>
+      </div>}
     </div>
   </div>
 }
