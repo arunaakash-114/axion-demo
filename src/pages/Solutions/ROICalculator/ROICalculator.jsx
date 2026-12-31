@@ -1,4 +1,4 @@
-import { example, currencies, inputs } from './content'
+import { example, currencies, inputs, overview, benefits, closing } from './content'
 import {Words} from '../../../animations/Kinetics.jsx'
 import {useState} from 'react'
 import {Link} from '../../../components/common/Navigation/navigation.jsx'
@@ -44,6 +44,29 @@ function ReturnChart({monthly,cost,money}){
   </div>
 }
 
+function CapacityEstimate({apply}){
+  const [fields,setFields]=useState([5,200,70,75])
+  const [machines,hours,current,target]=fields.map(Number)
+  const recovered=machines*hours*(target-current)/100
+  const valid=fields.every(value=>value!=='' && Number.isFinite(+value)) &&
+    Number.isInteger(machines) && machines>0 && hours>0 && hours<=744 &&
+    current>=0 && target<=100 && target>=current && recovered<=1e12
+  return <details className="my-4 p-3 rounded border">
+    <summary>Estimate recovered hours from machine utilization</summary>
+    <div className="row g-3 my-2">
+      {['Machines','Monthly hours per machine','Current utilization (%)','Target utilization (%)'].map((label,i)=>
+        <label key={label} className="col-md-6 col-xl-3">{label}
+          <input className="form-control mt-2" type="number" min={i===0?1:0} step={i===0?1:'any'}
+            max={[undefined,744,100,100][i]} value={fields[i]}
+            onChange={e=>setFields(fields.map((v,j)=>i===j?e.target.value:v))}/>
+        </label>)}
+    </div>
+    {valid?<button className="primary" onClick={()=>apply(+recovered.toFixed(3))}>
+      Use {+recovered.toFixed(3)} recovered hours per month
+    </button>:<p role="alert">Enter a whole machine count above zero, up to 744 working hours and utilization between 0 and 100%. Target must equal or exceed current utilization.</p>}
+  </details>
+}
+
 export default function ROICalculator(){
   const [values,setValues]=useState(example)
   const [currency,setCurrency]=useState('INR')
@@ -59,7 +82,7 @@ export default function ROICalculator(){
   return <div className="wrap roiPage">
     <div className="roiHeader">
       <div><small>Downtime planning</small><h1><Words>ROI Calculator</Words></h1>
-        <p>Estimate what recovering lost production hours could mean for your first year.</p>
+        <p>Discover your hidden capacity before investing in another machine.</p>
       </div>
       <div className="roiActions">
         <select aria-label="Display currency" value={currency} onChange={e=>setCurrency(e.target.value)}>
@@ -68,6 +91,7 @@ export default function ROICalculator(){
         <button onClick={()=>window.print()}><i className="bi bi-printer"/> Print report</button>
       </div>
     </div>
+    <CapacityEstimate apply={hours=>update(0,hours)}/>
     <Link href="#forecast" className="forecastJump"><span>First-year ROI</span><strong>{valid?percent(roi):"—"}</strong><i className="bi bi-arrow-down"/></Link>
     <div className="roiWorkspace">
       <div className="estimateInputs">
@@ -128,6 +152,10 @@ export default function ROICalculator(){
         })}
       </div>
     </section>}
+    <section className="row gy-3 my-5">
+      <div className="col-lg-7"><h2>{closing}</h2>{overview.map(line=><p key={line}>{line}</p>)}</div>
+      <div className="col-lg-5"><h3>Business benefits</h3><ul>{benefits.map(line=><li className="mb-2" key={line}>{line}</li>)}</ul></div>
+    </section>
     <div className="roiNotes">
       <div><small>Calculation guide</small><h2>Behind the numbers</h2>
         <Link className="more" href="/solutions/downtime">Review downtime <i className="bi bi-arrow-right"/></Link>

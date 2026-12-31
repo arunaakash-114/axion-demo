@@ -1,10 +1,13 @@
 export const copy = {
   "title": "About Us",
-  "intro": "STM MEXA brings production, maintenance and energy data together for manufacturing teams.",
-  "label": "Our approach",
-  "heading": "Start with a question from the floor",
-  "goal": "Our goal is to help operators and managers answer three questions during every shift. Which machines are running? Where is time being lost? What needs attention next?",
-  "solutionsLink": "Explore our solutions →",
-  "example": "A machine counter tells you how often a cycle finished. An operator can tell you which cycles were trials. We bring those observations together so the shift report reflects what actually shipped.",
-  "pilotLink": "Plan a pilot →"
+  "intro": "Manufacturing Expertise. Digital Intelligence. Real Impact",
+  "label": "About MEXA",
+  "heading": "Machine Experience Analytics",
+  "overview": [
+    "MEXA – Machine Experience Analytics is an advanced Industrial Internet of Things (IIoT) platform designed to transform conventional manufacturing into connected, intelligent and data-driven operations.",
+    "Developed with manufacturing domain expertise, MEXA brings together machine connectivity, real-time data acquisition, advanced software technology and intelligent analytics to bridge the gap between shopfloor operations and business decision-making.",
+    "MEXA empowers manufacturers with real-time visibility into machine performance, production efficiency, equipment utilization and operational losses. By transforming machine data into actionable insights, MEXA helps businesses reduce downtime, improve productivity, optimize resources and enhance operational efficiency.",
+    "With a vision to accelerate digital transformation in manufacturing, MEXA enables businesses to build smarter, more efficient and future-ready factories."
+  ],
+  "closing": "At MEXA, we believe every machine has a story, every minute has value, and every insight creates an opportunity for improvement."
 }

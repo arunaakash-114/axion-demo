@@ -44,36 +44,53 @@ export const scenes = [
   }
 ]
 
+export const introduction = [
+  "Every idle minute, unnoticed downtime and inefficient production cycle represents a hidden opportunity for your business.",
+  "MEXA – Machine Experience Analytics brings these opportunities to light through real-time machine connectivity, intelligent analytics and actionable insights.",
+  "Discover untapped production capacity, maximize machine utilization and improve profitability without unnecessary capital investment.",
+  "Unlock Hidden Capacity. Transform Productivity. Accelerate Growth."
+]
+
 export const slides = [
   {
     "id": 1108101,
-    "headline": "Smarter factories.",
-    "accent": "Better decisions.",
-    "text": "Monitor CNC machines, track production and reduce downtime with real-time shop floor insights.",
-    "cta": "Explore solutions",
-    "href": "/solutions",
+    "headline": "How much production",
+    "accent": "is hiding in your factory?",
+    "text": "Your machines have more potential than you think.",
+    "cta": "Explore MEXA",
+    "href": "/about-us",
     "uptime": 94,
     "effect": "network"
   },
   {
     "id": 256297,
-    "headline": "Every machine.",
-    "accent": "One clear view.",
-    "text": "Compare output against targets and spot production delays before the shift ends.",
-    "cta": "Track production",
-    "href": "/solutions/production-monitoring",
+    "headline": "Engineering the next",
+    "accent": "era of manufacturing.",
+    "text": "Where manufacturing expertise meets digital intelligence. Discover hidden opportunities, unlock production potential and transform the way your factory performs.",
+    "cta": "About MEXA",
+    "href": "/about-us",
     "uptime": 87,
     "effect": "scanner"
   },
   {
     "id": 2760243,
-    "headline": "Plan maintenance.",
-    "accent": "Protect uptime.",
-    "text": "Use running hours and service history to schedule work around your production plan.",
-    "cta": "Plan maintenance",
-    "href": "/solutions/maintenance-monitoring",
+    "headline": "The digital pulse",
+    "accent": "of your factory.",
+    "text": "Feel Every Machine. Understand Every Process. Empower Every Decision.",
+    "cta": "Explore solutions",
+    "href": "/solutions",
     "uptime": 96,
     "effect": "radar"
+  },
+  {
+    "id": 3862618,
+    "headline": "Unlock the hidden",
+    "accent": "productivity in your factory.",
+    "text": "More Production. Same Machines. Greater Value.",
+    "cta": "Explore solutions",
+    "href": "/solutions",
+    "uptime": 94,
+    "effect": "network"
   }
 ]
 

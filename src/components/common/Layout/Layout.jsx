@@ -19,7 +19,6 @@ export function Photo({id,alt='',...props}){
 
 const overlays={'About Us':'network',Gallery:'scanner','Help Center':'radar'}
 const covers={"Getting Started":3862135,"Site Map":4483608,"Page not found":209251,"Gallery":2760243,"Help Center":3846554,"Blogs":1108101,"Solutions":256297,"Contact Us":3862618,"About Us":3862618}
-const headings=["Plan service around actual use","See where output falls behind","Keep revisions in sync","Trace energy use to each job","Understand every stop","Put the next action in view","Stay connected across the plant"]
 
 export function Page({title,intro,children}){
   const index=solutions.findIndex(s=>s.url===sitePath)
@@ -35,10 +34,10 @@ export function Page({title,intro,children}){
     </div>
     <section className="wrap content">
       {index>=0 && index!==7 ? <div className="row gy-4">
-        <div className="col-lg-8"><small>How it works</small><h2>{headings[index]}</h2>{children}</div>
+        <div className="col-lg-8"><small>How it works</small>{children}</div>
         <div className="col-lg-4"><div className="panel"><h3>Plan your setup</h3>
           <p>Discuss your machines, shift patterns and reporting needs with our team.</p>
-          <Link className="primary" href="/contact-us">Contact Us ↗</Link></div></div>
+          <Link className="primary" href="/contact-us#demo">Request a Demo ↗</Link></div></div>
       </div>:children}
     </section>
   </>

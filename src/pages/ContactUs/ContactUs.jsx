@@ -24,7 +24,7 @@ function CopyButton({label,text}){
 }
 
 function Enquiry(){
-  const [topic,setTopic]=useState(0)
+  const [topic,setTopic]=useState(location.hash==='#demo'?1:0)
   const [message,setMessage]=useState('')
   const [draft,setDraft]=useState('')
   const [subject,,,hint]=topics[topic]
@@ -38,7 +38,7 @@ function Enquiry(){
   return <form id="enquiry" onSubmit={openEmail} onChange={()=>setDraft('')}>
     <h2>How can we help?</h2>
     <fieldset>
-      <legend>Choose a topic</legend>
+      <legend id="demo" style={{scrollMarginTop:140}}>Choose a topic</legend>
       <div className="topicOptions">
         {topics.map(([value,label,icon],i)=><label key={value}>
           <input type="radio" name="Topic" value={value} checked={topic===i} onChange={()=>setTopic(i)}/>

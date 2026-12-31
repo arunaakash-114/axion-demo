@@ -1,4 +1,4 @@
-import { slides } from './content'
+import { slides, introduction } from './content'
 import IndustryBanner from './IndustryBanner.jsx'
 import Conveyor from '../../components/Conveyor/Conveyor.jsx'
 import ScrollStory from './ScrollStory.jsx'
@@ -46,7 +46,7 @@ export default function Home(){
           <p>{text}</p>
           <div className="d-flex flex-wrap gap-3">
             <Link className="primary" href={href}>{cta}<i className="bi bi-arrow-right"/></Link>
-            <Link className="secondary" href="/about-us">About STM MEXA<i className="bi bi-arrow-up-right"/></Link>
+            <Link className="secondary" href="/contact-us#demo">Request a Demo<i className="bi bi-arrow-up-right"/></Link>
           </div>
         </div>
         <Readout key={uptime} uptime={uptime}/>
@@ -55,7 +55,7 @@ export default function Home(){
             <i className={'bi bi-arrow-'+(d===1?'right':'left')}/></button>)}
           <span className="ms-3">0{current+1}</span>
           <div className="ticks" data-paused={paused}>{slides.map(({id: key},i)=><button key={key} aria-label={'Show slide '+(i+1)} aria-pressed={i===current} onClick={()=>setCurrent(i)}/>)}</div>
-          <span>03</span>
+          <span>0{slides.length}</span>
           <button className="playControl" aria-label={paused?'Play slides':'Pause slides'} onClick={()=>setPaused({preference:reduced,value:!paused})}>
             <i className={paused?'bi bi-play-fill':'bi bi-pause-fill'}/>
           </button>
@@ -63,6 +63,14 @@ export default function Home(){
       </div>
     </div>
     <IndustryBanner />
+    <section className="wrap py-5">
+      <div className="row gy-3">
+        <div className="col-lg-5"><small>Machine Experience Analytics</small><h2>{introduction[3]}</h2></div>
+        <div className="col-lg-7">{introduction.slice(0,3).map(line=><p key={line}>{line}</p>)}
+          <Link className="more" href="/about-us">About MEXA →</Link>
+        </div>
+      </div>
+    </section>
     <section className="wrap homeSolutions" aria-labelledby="solutions-heading"><small>Our Solutions</small>
       <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-2">
         <h2 id="solutions-heading" className="m-0">Connected manufacturing</h2>

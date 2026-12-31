@@ -1,7 +1,7 @@
 export const copy = {
   "label": "Our solutions",
-  "heading": "Connected manufacturing",
-  "intro": "Explore tools for planning service, tracking output and managing CNC machines.",
+  "heading": "Transform the Way Your Factory Performs.",
+  "intro": "MEXA – Machine Experience Analytics is an intelligent Industrial IoT platform that transforms real-time machine data into actionable manufacturing insights.",
   "operationsLabel": "Operations",
   "operationsHeading": "Shift insights and planning"
 }

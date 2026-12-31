@@ -11,6 +11,14 @@
 .skipPage:focus {transform:none}
 #main {scroll-margin-top:90px}
 #main:focus {outline:none}
+.page-home .hero h1 {font-size:clamp(32px,4.25vw,78px)}
+.page-home .slide {max-width:68%}
+.page-home .slide p {min-height:3.3em}
+.banner:has(.wrap small a:nth-child(2)) h1 {font-size:clamp(30px,3.65vw,68px)}
+@media(max-width:900px){
+  .page-home .slide {max-width:100%}
+  .page-home .hero h1 {font-size:7vw}
+}
 :focus-visible {outline:3px solid #2b3990;outline-offset:4px}
 .featureImage {
   display:block;
